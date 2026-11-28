@@ -32,6 +32,16 @@
             <Setter Property="Background" Value="{DynamicResource AjudaCanvas}"/><Setter Property="Foreground" Value="{DynamicResource AjudaInk}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource AjudaLine}"/>
         </Style>
+        <Style x:Key="BotaoAdicionarProdutos" TargetType="Button" BasedOn="{StaticResource BotaoPedido}">
+            <Setter Property="Background" Value="#15803D"/>
+            <Setter Property="BorderBrush" Value="#15803D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#166534"/></Trigger>
+                <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#14532D"/></Trigger>
+            </Style.Triggers>
+        </Style>
         <Style x:Key="NumeroPrioridade" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource PrioridadeNumeroNormal}"/>
             <Style.Triggers><DataTrigger Binding="{Binding ComandaAtual.Prioridade}" Value="Alta"><Setter Property="Foreground" Value="{DynamicResource PrioridadeNumeroMediana}"/></DataTrigger><DataTrigger Binding="{Binding ComandaAtual.Prioridade}" Value="Urgente"><Setter Property="Foreground" Value="{DynamicResource PrioridadeNumeroAlta}"/></DataTrigger><DataTrigger Binding="{Binding ComandaAtual.Bloqueada}" Value="True"><Setter Property="Foreground" Value="{DynamicResource PrioridadeNumeroMediana}"/></DataTrigger></Style.Triggers>
@@ -228,7 +238,7 @@
         <Grid x:Name="PainelEdicao" IsEnabled="{Binding PodeInteragirPedido}" TextElement.Foreground="{DynamicResource AjudaInk}" TextElement.FontSize="13" IsVisibleChanged="PainelEdicao_IsVisibleChanged" Visibility="{Binding ComandaAtual, Converter={StaticResource VisivelSeComandaAberta}}" Background="{DynamicResource AjudaCanvas}">
             <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <Grid Grid.Row="0" Margin="8,0,8,8">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="160"/><ColumnDefinition Width="120"/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="160"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <TextBlock Text="{Binding ComandaAtual.Numero, StringFormat='{}{0:00}'}" Style="{StaticResource NumeroPrioridade}" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,16,0"/>
                 <Button x:Name="BotaoPrioridadePedido" Grid.Column="1" Padding="16,6" VerticalAlignment="Center" Content="{Binding SituacaoPedido}" Style="{StaticResource SituacaoPrioridade}" Click="PrioridadePedido_Click" ToolTip="{Binding DescricaoPrioridadePedido}" AutomationProperties.Name="{Binding DescricaoPrioridadePedido}"/>
                 <TextBlock Grid.Column="2" Text="{Binding NumeroPedidoDestacado}" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0"/>
@@ -236,7 +246,7 @@
                     <TextBox x:Name="CampoBusca" Background="{DynamicResource AjudaSurface}" Foreground="{DynamicResource AjudaInk}" BorderBrush="{DynamicResource AjudaLine}" MinHeight="32" FontSize="13" Padding="7,4" Text="{Binding TextoBuscaCatalogo, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Buscar produto" ToolTip="Buscar produto (Ctrl+F). Enter adiciona o primeiro resultado." IsEnabled="{Binding PodeAlterarPedido}"/>
                     <TextBlock Text="Buscar produto" Style="{StaticResource PlaceholderProduto}" FontSize="12" Margin="8,0,0,0"/>
                 </Grid>
-                <Button Grid.Column="4" x:Name="BotaoProdutosPedido" Click="ProdutosPedido_Click" Style="{StaticResource BotaoPedido}" IsEnabled="{Binding PodeAlterarPedido}"><StackPanel Orientation="Horizontal"><Path Data="M12 3V21 M3 12H21" Style="{StaticResource IconePedido}"/><TextBlock Text="Produtos" VerticalAlignment="Center"/></StackPanel></Button>
+                <Button Grid.Column="4" x:Name="BotaoProdutosPedido" Click="ProdutosPedido_Click" Style="{StaticResource BotaoAdicionarProdutos}" IsEnabled="{Binding PodeAlterarPedido}"><StackPanel Orientation="Horizontal"><Path Data="M12 3V21 M3 12H21" Style="{StaticResource IconePedido}"/><TextBlock Text="Adicionar produtos" VerticalAlignment="Center"/></StackPanel></Button>
             </Grid>
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -299,7 +309,7 @@
                                             </Border>
                                         </DataTemplate></ItemsControl.ItemTemplate>
                                     </ItemsControl>
-                                    <TextBlock Text="Nenhum item lançado. Use Produtos ou busque pelo nome." TextWrapping="Wrap" Margin="16" Foreground="{DynamicResource AjudaMuted}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Itens.Count}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                                    <TextBlock Text="Nenhum item lançado. Use Adicionar produtos ou busque pelo nome." TextWrapping="Wrap" Margin="16" Foreground="{DynamicResource AjudaMuted}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Itens.Count}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
                                     <Grid Margin="12,14,50,12"><Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="SUBTOTAL" Margin="0,0,0,14"/><TextBlock Grid.Column="1" Text="{Binding TotalPedido}" FontWeight="SemiBold"/>
                                         <TextBlock Grid.Row="1" Text="TOTAL" FontWeight="Bold" FontSize="16"/><TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TotalPedido}" FontWeight="Bold" FontSize="16"/>

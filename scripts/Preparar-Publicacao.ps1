@@ -1,9 +1,9 @@
 [CmdletBinding()]
-param([switch]$SomentePreparar,[string]$Compilador)
+param([switch]$SomentePreparar,[string]$Compilador,[string]$RaizRepositorio)
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Publicacao-Guardas.ps1')
-$repo=(Resolve-Path -LiteralPath (Split-Path $PSScriptRoot -Parent)).Path
+$repo=if($RaizRepositorio){(Resolve-Path -LiteralPath $RaizRepositorio).Path}else{(Resolve-Path -LiteralPath (Split-Path $PSScriptRoot -Parent)).Path}
 $commit=(git -C $repo rev-parse refs/heads/codex/release-atual)
 if($LASTEXITCODE -ne 0){throw 'Fonte única ausente: configure codex/release-atual com o último código aprovado.'}
 $commit=$commit.Trim()
