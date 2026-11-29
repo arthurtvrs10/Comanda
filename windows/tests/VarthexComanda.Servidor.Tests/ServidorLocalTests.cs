@@ -106,11 +106,11 @@ public class ServidorLocalTests
     {
         await using var e=await Ensaio.Criar();
         var identificacao=Guid.NewGuid();
-        var a=await e.Enviar("/api/comandas",new {numero=10},identificacao);Assert.Equal(HttpStatusCode.Created,a.StatusCode);
+        var a=await e.Enviar("/api/comandas",new {numero=100},identificacao);Assert.Equal(HttpStatusCode.Created,a.StatusCode);
         var id=(await a.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt32();
-        Assert.Equal(HttpStatusCode.Created,(await e.Enviar("/api/comandas",new {numero=10},identificacao)).StatusCode);
+        Assert.Equal(HttpStatusCode.Created,(await e.Enviar("/api/comandas",new {numero=100},identificacao)).StatusCode);
         Assert.Single(e.Repositorio.ListarAbertas());
-        Assert.Equal(HttpStatusCode.Conflict,(await e.Enviar("/api/comandas",new {numero=11},identificacao)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict,(await e.Enviar("/api/comandas",new {numero=101},identificacao)).StatusCode);
         var item=new {produtoId=e.ProdutoId,quantidade=2,observacao="Sem cebola <script>",operador="Ana"};var chave=Guid.NewGuid();
         var respostas=await Task.WhenAll(Enumerable.Range(0,8).Select(_=>e.Enviar($"/api/comandas/{id}/itens",item,chave)));
         Assert.All(respostas,r=>Assert.Equal(HttpStatusCode.OK,r.StatusCode));
@@ -137,12 +137,12 @@ public class ServidorLocalTests
     public async Task RejeitaOrigemExternaJsonInvalidoEOperadorVazio()
     {
         await using var e=await Ensaio.Criar();
-        using var requisicao=new HttpRequestMessage(HttpMethod.Post,"/api/comandas") { Content=JsonContent.Create(new {numero=10}) };
+        using var requisicao=new HttpRequestMessage(HttpMethod.Post,"/api/comandas") { Content=JsonContent.Create(new {numero=100}) };
         requisicao.Headers.Add("Origin","http://site-externo.invalid");requisicao.Headers.Add("Idempotency-Key",Guid.NewGuid().ToString());
         Assert.Equal(HttpStatusCode.Forbidden,(await e.Cliente.SendAsync(requisicao)).StatusCode);
         using var invalida=new HttpRequestMessage(HttpMethod.Post,"/api/comandas"){Content=new StringContent("{",Encoding.UTF8,"application/json")};
         invalida.Headers.Add("Idempotency-Key",Guid.NewGuid().ToString());Assert.Equal(HttpStatusCode.BadRequest,(await e.Cliente.SendAsync(invalida)).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest,(await e.Cliente.PostAsJsonAsync("/api/comandas",new {numero=10})).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest,(await e.Cliente.PostAsJsonAsync("/api/comandas",new {numero=100})).StatusCode);
         var c=e.Repositorio.AbrirComanda(12,DateTime.UtcNow);
         Assert.Equal(HttpStatusCode.BadRequest,(await e.Enviar($"/api/comandas/{c.Id}/itens",new {produtoId=e.ProdutoId,quantidade=1,operador=""})).StatusCode);
         Assert.Empty(e.Repositorio.BuscarComItens(c.Id)!.Itens);
@@ -151,7 +151,7 @@ public class ServidorLocalTests
     public async Task LicencaOuRestauracaoImpedemNovasOperacoes()
     {
         await using var e=await Ensaio.Criar();e.Permitido=false;
-        Assert.Equal(HttpStatusCode.Forbidden,(await e.Enviar("/api/comandas",new {numero=10})).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden,(await e.Enviar("/api/comandas",new {numero=100})).StatusCode);
         Assert.Empty(e.Repositorio.ListarAbertas());
         await e.Servidor.PararAsync();await Assert.ThrowsAsync<InvalidOperationException>(()=>e.Servidor.IniciarAsync(0,true));
         e.Permitido=true;e.Servidor.InicioPermitido=()=>false;await Assert.ThrowsAsync<InvalidOperationException>(()=>e.Servidor.IniciarAsync(0,true));
@@ -210,9 +210,9 @@ public class ServidorLocalTests
     {
         await using var e=await Ensaio.Criar();
         var chave=Guid.NewGuid();
-        Assert.Equal(HttpStatusCode.Created,(await e.Enviar("/api/comandas",new {numero=10},chave)).StatusCode);
-        Assert.Equal(HttpStatusCode.Created,(await e.Enviar("/api/comandas",new {numero=10},chave)).StatusCode);
-        Assert.Equal(HttpStatusCode.Conflict,(await e.Enviar("/api/comandas",new {numero=11},chave)).StatusCode);
+        Assert.Equal(HttpStatusCode.Created,(await e.Enviar("/api/comandas",new {numero=100},chave)).StatusCode);
+        Assert.Equal(HttpStatusCode.Created,(await e.Enviar("/api/comandas",new {numero=100},chave)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict,(await e.Enviar("/api/comandas",new {numero=101},chave)).StatusCode);
         var eventos=e.Servidor.Eventos.Consultar();
         Assert.Equal(3,eventos.Count);Assert.All(eventos,x=>Assert.False(x.EmCurso));
         Assert.Equal(2,eventos.Count(x=>x.Estado==VarthexComanda.Application.Abstractions.EstadoEvento.Concluido));

@@ -62,7 +62,7 @@ set VARTHEX_COMANDA_DADOS=C:\HomologacaoVarthex\dados
 start "" "%LOCALAPPDATA%\Programs\VarthexComanda\VarthexComanda.exe"
 ```
 
-Conferir: a grade mostra 20 comandas, com as comandas 3, 7, 12, 15 e 18 ocupadas; o Histórico mostra vendas dos últimos 90 dias.
+Conferir: a grade mostra 20 comandas, com as comandas 102, 106, 111, 114 e 117 ocupadas; o Histórico mostra vendas dos últimos 90 dias.
 
 - [ ] Aplicativo abriu com a massa (20 números; 5 comandas ocupadas; histórico de 90 dias).
 
@@ -141,8 +141,8 @@ Critério: é possível localizar, adicionar e iniciar o encerramento. Use **tec
 | --- | --- | --- | --- |
 | 1 | `Ctrl+1`, `Ctrl+2`, `Ctrl+3`, `Ctrl+4`, `Ctrl+5` | Troca para Atendimento, Produtos, Histórico, Backup e Configurações | [ ] |
 | 2 | Em Atendimento, `Ctrl+N` | Foco no campo "Nº da comanda"; contorno azul visível | [ ] |
-| 3 | Digitar um número livre (ex.: 4) e `Enter` | A comanda 4 abre e o campo é limpo | [ ] |
-| 4 | Digitar de novo o número de uma comanda **já aberta** (ex.: 7) e `Enter` | A comanda 7 é **selecionada** (não aparece erro) | [ ] |
+| 3 | Digitar um número livre (ex.: 103) e `Enter` | A comanda 103 abre e o campo é limpo | [ ] |
+| 4 | Digitar de novo o número de uma comanda **já aberta** (ex.: 106) e `Enter` | A comanda 106 é **selecionada** (não aparece erro) | [ ] |
 | 5 | `Ctrl+F` | Foco em "Buscar produto"; contorno azul visível | [ ] |
 | 6 | Digitar parte do nome de um produto e `Enter` | O primeiro resultado é adicionado; o texto da busca permanece | [ ] |
 | 7 | Busca vazia e `Enter` | Nada é adicionado | [ ] |
@@ -184,11 +184,11 @@ Evidência: ______________________________________________
 
 Critério: após término forçado, a reabertura mostra os mesmos itens e totais, sem criar venda.
 
-- [ ] Abrir a comanda 1 e lançar 2 ou 3 itens; anotar o total mostrado: R$ __________.
+- [ ] Abrir a comanda 100 e lançar 2 ou 3 itens; anotar o total mostrado: R$ __________.
 - [ ] Anotar quantas vendas o Histórico mostra **para hoje**: __________ (com a massa mínima é 0).
 - [ ] `Ctrl+Shift+Esc` > aba **Detalhes** > `VarthexComanda.exe` > **Finalizar tarefa** (término forçado, sem fechar o aplicativo normalmente).
 - [ ] Reabrir pelo `Varthex-TESTE.cmd`.
-- [ ] A comanda 1 continua aberta, com **os mesmos itens e o mesmo total**; nenhum item duplicado ou perdido.
+- [ ] A comanda 100 continua aberta, com **os mesmos itens e o mesmo total**; nenhum item duplicado ou perdido.
 - [ ] O Histórico continua mostrando o mesmo número de vendas de hoje (nenhuma venda foi criada).
 - [ ] (Opcional) No arquivo de log do dia, em `C:\HomologacaoVarthex\dados\logs`, a linha "Comandas abertas recuperadas: N".
 

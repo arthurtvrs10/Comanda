@@ -133,7 +133,7 @@ public sealed class MassaMinimaTests : IClassFixture<MassaMinimaTests.MassaGerad
         var abertas = new EfComandaRepository(new FabricaSimples(_massa.Raiz)).ListarAbertas();
         Assert.True(abertas.Count >= 3);
         Assert.Equal(5, abertas.Count);
-        Assert.All(abertas, c => Assert.InRange(c.Numero, 1, 20));
+        Assert.All(abertas, c => Assert.InRange(c.Numero, 100, 119));
 
         var repositorio = new EfComandaRepository(new FabricaSimples(_massa.Raiz));
         var detalhes = abertas.Select(c => repositorio.BuscarComItens(c.Id)!).ToList();
@@ -145,7 +145,7 @@ public sealed class MassaMinimaTests : IClassFixture<MassaMinimaTests.MassaGerad
         Assert.True(linhas.Distinct().Count() >= 3, "perfis diferentes");
 
         // itens repetidos: o app soma na mesma linha (X-Burger adicionado 3 vezes = quantidade 3)
-        var repetidos = detalhes.Single(d => d.Comanda.Numero == 12);
+        var repetidos = detalhes.Single(d => d.Comanda.Numero == 111);
         Assert.Equal(3, repetidos.Itens.Single(i => i.NomeProduto == "X-Burger").Quantidade);
         Assert.Equal(2, repetidos.Itens.Single(i => i.NomeProduto == "Batata Frita").Quantidade);
         Assert.All(detalhes, d => Assert.Equal(d.Itens.Sum(i => i.SubtotalCentavos), d.Comanda.TotalCentavos));

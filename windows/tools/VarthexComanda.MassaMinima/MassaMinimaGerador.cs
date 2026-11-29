@@ -54,6 +54,8 @@ public static class MassaMinimaGerador
     public const int Semente = 20260921;
     public const int DiasDeHistoricoAlvo = 90;
 
+    private static readonly int PrimeiroNumero = new ConfiguracaoNumeracaoComandas().Inicio;
+
     private static readonly ((byte R, byte G, byte B) Inicio, (byte R, byte G, byte B) Fim)[] CoresDasCategorias =
     [
         ((230, 126, 34), (192, 57, 43)),
@@ -256,7 +258,7 @@ public static class MassaMinimaGerador
     private static Comanda AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, int numero)
     {
         relogio.UtcNow = FusoBrasilia.ParaUtc(abertaLocal);
-        return Exigir(s.AbrirComanda.Executar(numero));
+        return Exigir(s.AbrirComanda.Executar(PrimeiroNumero + numero - 1));
     }
 
     private static int SortearLinhas(Random rnd)
@@ -304,7 +306,7 @@ public static class MassaMinimaGerador
         {
             var abertura = agora.AddMinutes(-minutosAtras);
             relogio.UtcNow = abertura < piso ? piso : abertura;
-            var comanda = Exigir(s.AbrirComanda.Executar(numero));
+            var comanda = Exigir(s.AbrirComanda.Executar(PrimeiroNumero + numero - 1));
             foreach (var (nome, quantidade) in itens)
             {
                 relogio.UtcNow = relogio.UtcNow.AddSeconds(45);
