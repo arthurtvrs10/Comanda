@@ -36,7 +36,10 @@ public class CozinhaKdsXamlTests
                     var view=new CozinhaView(()=>dados,(_,_)=>Resultado<ConfirmacaoPreparo>.Ok(new(1)));view.ViewModel.Agora=()=>CozinhaViewModelTests.Agora;view.Atualizar();
                     Medir(view,new Size(800,600)); Medir(view,tamanho);
                     var quadro=(ItemsControl)view.FindName("Quadro");var rolagem=(ScrollViewer)view.FindName("RolagemPedidos");
-                    Assert.Equal(Math.Max(1500,rolagem.ViewportWidth),quadro.Width,1);
+                    Assert.Equal(rolagem.ViewportWidth,quadro.Width,1);
+                    Assert.Equal(0,rolagem.ScrollableWidth);
+                    Assert.All(view.ViewModel.Colunas,c=>Assert.InRange(c.Largura,300,640));
+                    if(tamanho.Width<1500)Assert.True(rolagem.ScrollableHeight>0);
                     var textos=AlinhamentoInterfaceTests.Filhos(view).OfType<TextBlock>().Select(t=>t.Text).ToArray();
                     Assert.DoesNotContain("Cozinha (KDS)",textos);Assert.Contains("Pendente",textos);Assert.Contains("Em preparo",textos);Assert.Contains("Pronto",textos);
                     Assert.Contains("Sem cebola. Entregar junto com os lanches.",textos);Assert.Contains(textos,t=>t.Contains("R$")); Assert.Equal(5,view.ViewModel.Colunas.Count);

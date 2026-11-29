@@ -58,11 +58,11 @@
   </StackPanel>
   <TextBlock Grid.Row="1" Text="{Binding Mensagem}" Style="{StaticResource TextoOpcional}" Margin="0,0,0,12" Foreground="{DynamicResource AjudaInk}" AutomationProperties.LiveSetting="Polite"/>
   <Grid Grid.Row="2">
-   <ScrollViewer x:Name="RolagemPedidos" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Left" SizeChanged="Rolagem_SizeChanged" ScrollChanged="Rolagem_ScrollChanged" CanContentScroll="False">
-<ItemsControl x:Name="Quadro" ItemsSource="{Binding Colunas}"><ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Width" Value="{Binding Largura}"/><Setter Property="VerticalAlignment" Value="Stretch"/></Style></ItemsControl.ItemContainerStyle>
- <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+   <ScrollViewer x:Name="RolagemPedidos" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Left" SizeChanged="Rolagem_SizeChanged" ScrollChanged="Rolagem_ScrollChanged" CanContentScroll="False">
+<ItemsControl x:Name="Quadro" ItemsSource="{Binding Colunas}"><ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Width" Value="{Binding Largura}"/><Setter Property="Height" Value="{Binding AlturaColuna, RelativeSource={RelativeSource AncestorType=UserControl}}"/><Setter Property="VerticalAlignment" Value="Stretch"/></Style></ItemsControl.ItemContainerStyle>
+ <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
  <ItemsControl.ItemTemplate><DataTemplate>
- <Border Background="{DynamicResource AjudaCanvas}" BorderBrush="{DynamicResource AjudaLine}" BorderThickness="1" Margin="0,0,8,0" AllowDrop="True" DragOver="Coluna_DragOver" DragLeave="Coluna_DragLeave" Drop="Coluna_Drop">
+ <Border Background="{DynamicResource AjudaCanvas}" BorderBrush="{DynamicResource AjudaLine}" BorderThickness="1" Margin="0,0,8,8" AllowDrop="True" DragOver="Coluna_DragOver" DragLeave="Coluna_DragLeave" Drop="Coluna_Drop">
  <DockPanel>
   <StackPanel DockPanel.Dock="Top">
    <Grid Margin="6"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>

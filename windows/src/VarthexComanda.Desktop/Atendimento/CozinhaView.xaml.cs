@@ -9,6 +9,8 @@ namespace VarthexComanda.Desktop.Atendimento;
 
 public partial class CozinhaView : UserControl
 {
+    public static readonly DependencyProperty AlturaColunaProperty = DependencyProperty.Register(nameof(AlturaColuna), typeof(double), typeof(CozinhaView), new PropertyMetadata(400d));
+    public double AlturaColuna { get => (double)GetValue(AlturaColunaProperty); set => SetValue(AlturaColunaProperty, value); }
     public CozinhaViewModel ViewModel { get; }
     public Func<IReadOnlyList<LocalCozinha>>? ConsultarLocais { get=>ViewModel.ConsultarLocais;set=>ViewModel.ConsultarLocais=value; }
     public CozinhaView(Func<IReadOnlyList<ComandaComItens>> consultar,
@@ -60,14 +62,16 @@ public partial class CozinhaView : UserControl
     }
     private void Rolagem_ScrollChanged(object sender,ScrollChangedEventArgs e)
     {
-        if(ReferenceEquals(e.OriginalSource,sender)&&e.ViewportWidthChange!=0)
+        if(ReferenceEquals(e.OriginalSource,sender)&&(e.ViewportWidthChange!=0 || e.ViewportHeightChange!=0))
             AjustarLarguraQuadro(e.ViewportWidth);
     }
     private void AjustarLarguraQuadro(double largura)
     {
         if(!double.IsFinite(largura)||largura<=0)return;
-        Quadro.Width=Math.Max(1500,largura);
-        ViewModel.Colunas[0].Largura=220;
-        foreach(var coluna in ViewModel.Colunas.Skip(1))coluna.Largura=(Quadro.Width-220)/4;
+        if(ViewModel is null)return;
+        Quadro.Width=largura;
+        var quantidade=Math.Clamp((int)(largura/320),1,ViewModel.Colunas.Count);
+        foreach(var coluna in ViewModel.Colunas)coluna.Largura=Math.Floor(largura/quantidade);
+        AlturaColuna=Math.Max(320,RolagemPedidos.ViewportHeight);
     }
 }
