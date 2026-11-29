@@ -1,0 +1,9 @@
+backend/data/
+.env
+backend/target/
+frontend/node_modules/
+frontend/.next/
+*.log
+
+.sprint-git/
+*.bundle
