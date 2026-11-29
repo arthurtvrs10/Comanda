@@ -20,6 +20,7 @@ public sealed record ProdutoLocalizado(Produto Produto, string Categoria)
 
 public partial class LocalizarProdutoViewModel : ObservableObject, IDisposable
 {
+    public event Action<string>? ProdutoAdicionado;
     public AtendimentoViewModel Pedido { get; }
     public ObservableCollection<ProdutoLocalizado> Produtos { get; } = new();
     [ObservableProperty] private ProdutoLocalizado? selecionado;
@@ -66,6 +67,7 @@ public partial class LocalizarProdutoViewModel : ObservableObject, IDisposable
         Selecionado = item;
         var sucesso = Pedido.AdicionarProduto(item.Produto, quantidade, observacao,complementos);
         Mensagem = sucesso ? $"{quantidade} × {item.Nome} adicionado(s) ao pedido." : Pedido.Mensagem;
+        if(sucesso)ProdutoAdicionado?.Invoke(Mensagem);
         return sucesso;
     }
     public void Dispose() => Pedido.ProdutosCatalogo.CollectionChanged -= ProdutosAlterados;

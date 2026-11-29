@@ -6,12 +6,22 @@ namespace VarthexComanda.Desktop.Atendimento;
 
 public partial class LocalizarProdutoView : Window
 {
+    private readonly System.Windows.Threading.DispatcherTimer _avisoTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     public LocalizarProdutoViewModel ViewModel { get; }
     public LocalizarProdutoView(AtendimentoViewModel pedido)
     {
         InitializeComponent(); ViewModel = new(pedido); DataContext = ViewModel;
         Loaded += (_, _) => BuscaProduto.Focus();
-        Closed += (_, _) => ViewModel.Dispose();
+        ViewModel.ProdutoAdicionado += MostrarConfirmacao;
+        _avisoTimer.Tick += (_, _) => { _avisoTimer.Stop(); ConfirmacaoAdicao.Visibility = Visibility.Collapsed; };
+        Closed += (_, _) => { _avisoTimer.Stop(); ViewModel.ProdutoAdicionado -= MostrarConfirmacao; ViewModel.Dispose(); };
+    }
+    private void MostrarConfirmacao(string mensagem)
+    {
+        TextoConfirmacao.Text = mensagem;
+        ConfirmacaoAdicao.Visibility = Visibility.Visible;
+        _avisoTimer.Stop();
+        _avisoTimer.Start();
     }
     private void Adicionar_Click(object sender, RoutedEventArgs e) => AcionarProduto(((Button)sender).Tag as ProdutoLocalizado);
     internal void AcionarProduto(ProdutoLocalizado? produto)
