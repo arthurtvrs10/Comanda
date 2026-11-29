@@ -1,5 +1,11 @@
 # VComanda
 
+### VComanda Windows 1.4.12
+
+- A faixa padrão das comandas começa em **100** quando não há preferência salva. A faixa já configurada continua valendo.
+- Em **Impressoras → Caixa e cozinha**, selecione as impressoras encontradas pelo Windows e clique em **Salvar**. A cozinha pode usar a impressora do caixa.
+- Em Mesas/Comandas, **Atualizar** e **Juntar comandas** têm acesso direto. Ao adicionar um produto, o aplicativo exibe uma confirmação temporária.
+
 Os projetos estão separados por finalidade:
 
 | Pasta | O que editar aqui |
