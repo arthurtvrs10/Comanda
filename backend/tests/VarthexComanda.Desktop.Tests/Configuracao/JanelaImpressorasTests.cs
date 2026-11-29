@@ -21,14 +21,15 @@ public class JanelaImpressorasTests
             var janela = new JanelaImpressoras(service, consultar: () => [new("Cupom USB (exemplo de teste)", "Cupom USB", false), new("Cozinha (exemplo de teste)", @"\\servidor\cozinha", true)], testar: _ => testes++);
             janela.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
             var raiz = (FrameworkElement)janela.Content;
-            Descendentes(raiz).OfType<RadioButton>().Single(b => Equals(b.Content, "Impressoras instaladas")).IsChecked = true;
-            Descendentes(raiz).OfType<ComboBox>().Single(c=>System.Windows.Automation.AutomationProperties.GetName(c)=="Impressora").SelectedIndex = 0;
+            var caixa = Descendentes(raiz).OfType<ComboBox>().Single(c => System.Windows.Automation.AutomationProperties.GetName(c) == "Impressora do caixa");
+            caixa.SelectedItem = caixa.Items.Cast<object>().Single(o => o.ToString()!.Contains("Cupom USB"));
+            Descendentes(raiz).OfType<Expander>().Single().IsExpanded = true;
             Descendentes(raiz).OfType<ComboBox>().Single(c=>System.Windows.Automation.AutomationProperties.GetName(c)=="Largura do papel em milímetros").SelectedItem = 58;
             Assert.True(janela.TemAlteracoes); Assert.Equal(0, testes);
             Descendentes(raiz).OfType<Button>().Single(b => Equals(b.Content, "Salvar")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.False(janela.TemAlteracoes); Assert.Equal(0, testes); Assert.Equal("Cupom USB", service.ObterCaixaConfigurado()!.Caminho);
             Assert.Equal(58,service.ObterCaixaConfigurado()!.LarguraPapelMm);
-            Descendentes(raiz).OfType<Button>().Single(b => Equals(b.Content, "Testar impressora")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert.Equal(1, testes);
+            Descendentes(raiz).OfType<Button>().Single(b => Equals(b.Content, "Testar caixa")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert.Equal(1, testes);
             foreach (var escuro in new[] { false, true })
             {
                 TemaInterface.Aplicar(escuro);
