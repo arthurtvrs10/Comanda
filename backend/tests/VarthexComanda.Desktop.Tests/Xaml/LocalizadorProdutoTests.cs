@@ -19,6 +19,8 @@ public class LocalizadorProdutoTests
         var repo=new EfComandaRepository(banco.Fabrica);var comanda=repo.AbrirComanda(1,DateTime.UtcNow);
         var pedido=OperacoesComandaRegressaoTests.Criar(banco,repo);pedido.SelecionarComandaCommand.Execute(comanda);
         using var vm=new LocalizarProdutoViewModel(pedido);
+        var confirmacoes=new List<string>();
+        vm.ProdutoAdicionado+=confirmacoes.Add;
         Assert.True(vm.Fotos);Assert.False(vm.Lista);
         Assert.Equal(2,vm.Produtos.Count);
         vm.Categoria=pedido.Categorias.Single(c=>c.Nome=="Bebidas");
@@ -32,6 +34,8 @@ public class LocalizadorProdutoTests
         vm.Lista=true;Assert.False(vm.Fotos);Assert.Single(vm.Produtos);
         pedido.TextoBuscaCatalogo="produto inexistente";Assert.True(vm.SemProdutos);Assert.Null(vm.Selecionado);
         Assert.False(vm.Lancar(null,1,null));
+        Assert.Single(confirmacoes);
+        Assert.Contains("Suco de laranja",confirmacoes[0]);
         pedido.TextoBuscaCatalogo="";vm.AtualizarCommand.Execute(null);Assert.Equal(2,vm.Produtos.Count);
     }
 
