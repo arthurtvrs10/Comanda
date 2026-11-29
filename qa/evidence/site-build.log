@@ -1,0 +1,46 @@
+Início UTC: 2026-11-29T14:54:02.5773467Z; npm run build
+
+> comanda-site@1.0.0 build
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 122ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/8) ...
+  Generating static pages using 9 workers (2/8) 
+  Generating static pages using 9 workers (4/8) 
+  Generating static pages using 9 workers (6/8) 
+✓ Generating static pages using 9 workers (8/8) in 898ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /manifest.webmanifest
+├ ○ /privacidade
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+└ ○ /termos
+
+
+○  (Static)  prerendered as static content
+
+
+> Build error occurred
+Error [SecurityFatalError]: Your version of Next.js is affected by a known security vulnerability.
+
+**We strongly recommend you upgrade Next.js.**
+
+This command stopped to show the upgrade recommendation. Retry the same command to continue the original task.
+
+[Trecho instrucional do stdout omitido; erro e referência preservados.]
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+    at ignore-listed frames {
+  exitCode: 1
+}
+Exit: 1; duração: 8.2167011s

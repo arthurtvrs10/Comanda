@@ -1,0 +1,3 @@
+Início UTC: 2026-11-29T14:52:03.7548631Z; comando: node --test test/worker.test.mjs
+Could not find 'test/worker.test.mjs'
+Exit: 1; duração: 0.1251002s

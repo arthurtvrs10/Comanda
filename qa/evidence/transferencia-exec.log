@@ -1,0 +1,19 @@
+Início UTC: 2026-11-29T14:52:55.0671275Z; comando: node --test test/transfer.test.mjs
+✔ envia, guarda criptografado e resgata uma vez (51.699ms)
+✔ não entrega a outro computador e expira exatamente em 10 minutos (6.9032ms)
+✔ reenvio invalida anterior; concorrência entrega só uma vez (13.9305ms)
+✔ quinta tentativa pode acertar; sexta bloqueia inclusive mudando IP (24.2144ms)
+✔ limite de IP inclui entradas inválidas e várias máquinas (29.4774ms)
+✔ rejeita assinatura falsa, conteúdo alterado, futura, vencida e versão errada (36.7954ms)
+✔ não funciona sem segredo e nunca devolve erros internos (3.2977ms)
+✔ limite de envios impede crescimento ilimitado por computador (14.56ms)
+✔ requisição grande, tipo errado e JSON malformado rejeitados (7.0678ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 387.0482
+Exit: 0; duração: 0.6298732s

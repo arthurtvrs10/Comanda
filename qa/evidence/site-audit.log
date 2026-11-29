@@ -1,0 +1,256 @@
+Início UTC: 2026-11-29T14:54:42.2794080Z; comando: npm audit --json --omit=dev
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@modelcontextprotocol/server": {
+      "name": "@modelcontextprotocol/server",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1242647,
+          "name": "@modelcontextprotocol/server",
+          "dependency": "@modelcontextprotocol/server",
+          "title": "MCP  TypeScript server SDK: Shared transport or server instances delivered one HTTP client's messages to another",
+          "url": "https://github.com/advisories/GHSA-jm63-cq47-j5jp",
+          "severity": "high",
+          "cwe": [
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 7.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:H"
+          },
+          "range": ">=2.0.0 <2.3.0"
+        },
+        {
+          "source": 1242648,
+          "name": "@modelcontextprotocol/server",
+          "dependency": "@modelcontextprotocol/server",
+          "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+          "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.3.0"
+        },
+        {
+          "source": 1242666,
+          "name": "@modelcontextprotocol/server",
+          "dependency": "@modelcontextprotocol/server",
+          "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+          "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-863"
+          ],
+          "cvss": {
+            "score": 6.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": ">=2.0.0 <2.3.0"
+        },
+        {
+          "source": 1243487,
+          "name": "@modelcontextprotocol/server",
+          "dependency": "@modelcontextprotocol/server",
+          "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+          "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.1.0"
+        }
+      ],
+      "effects": [
+        "vgpu"
+      ],
+      "range": "2.0.0 - 2.2.0",
+      "nodes": [
+        "node_modules/@modelcontextprotocol/server"
+      ],
+      "fixAvailable": {
+        "name": "vgpu",
+        "version": "0.3.0",
+        "isSemVerMajor": true
+      }
+    },
+    "next": {
+      "name": "next",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1247486,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()",
+          "url": "https://github.com/advisories/GHSA-mfr8-8qww-v76h",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.3.0 <=16.4.4"
+        },
+        {
+          "source": 1247712,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata",
+          "url": "https://github.com/advisories/GHSA-vc7v-qv4w-wrv8",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.2.0 <=16.4.4"
+        },
+        {
+          "source": 1248078,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: SVG rejection bypass in the image optimization",
+          "url": "https://github.com/advisories/GHSA-7qx7-33qx-rqx2",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1287"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.0.0 <=16.4.4"
+        },
+        {
+          "source": 1248080,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+          "url": "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-200",
+            "CWE-201"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.0.0 <=16.4.4"
+        },
+        {
+          "source": 1248083,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+          "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-444"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.0.0 <=16.4.4"
+        },
+        {
+          "source": 1248084,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+          "url": "https://github.com/advisories/GHSA-rhh4-g77r-r9qj",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-694"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.0.0 <=16.4.4"
+        },
+        {
+          "source": 1248085,
+          "name": "next",
+          "dependency": "next",
+          "title": "Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params",
+          "url": "https://github.com/advisories/GHSA-vvgp-ww4w-46vf",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-349"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=16.4.0 <=16.4.4"
+        }
+      ],
+      "effects": [],
+      "range": "16.0.0 - 16.4.4",
+      "nodes": [
+        "node_modules/next"
+      ],
+      "fixAvailable": {
+        "name": "next",
+        "version": "16.4.6",
+        "isSemVerMajor": false
+      }
+    },
+    "vgpu": {
+      "name": "vgpu",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@modelcontextprotocol/server"
+      ],
+      "effects": [],
+      "range": ">=0.3.1-rc.0",
+      "nodes": [
+        "node_modules/vgpu"
+      ],
+      "fixAvailable": {
+        "name": "vgpu",
+        "version": "0.3.0",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 2,
+      "critical": 0,
+      "total": 3
+    },
+    "dependencies": {
+      "prod": 37,
+      "dev": 346,
+      "optional": 66,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 421
+    }
+  }
+}
+Exit: 1; duração: 3.7850235s

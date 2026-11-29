@@ -1,0 +1,470 @@
+Início UTC: 2026-11-29T14:52:53.6541049Z; comando: dotnet test VarthexComanda.slnx -c Release -p:NuGetAudit=false -p:RestoreIgnoreFailedSources=true --blame-hang-timeout 45s
+  Determinando os projetos a serem restaurados...
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Domain\VarthexComanda.Domain.csproj restaurado (em 98 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Application\VarthexComanda.Application.csproj restaurado (em 155 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.Licencas\VarthexComanda.Licencas.csproj restaurado (em 162 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Servidor\VarthexComanda.Servidor.csproj restaurado (em 158 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Domain.Tests\VarthexComanda.Domain.Tests.csproj restaurado (em 197 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Application.Tests\VarthexComanda.Application.Tests.csproj restaurado (em 197 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\VarthexComanda.MassaMinima.csproj restaurado (em 274 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\VarthexComanda.Infrastructure.Tests.csproj restaurado (em 273 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Desktop\VarthexComanda.Desktop.csproj restaurado (em 274 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\VarthexComanda.Servidor.Tests.csproj restaurado (em 274 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj restaurado (em 280 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Infrastructure\VarthexComanda.Infrastructure.csproj restaurado (em 363 ms).
+  VarthexComanda.Domain -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Domain\bin\Release\net10.0\VarthexComanda.Domain.dll
+  VarthexComanda.Application -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Application\bin\Release\net10.0\VarthexComanda.Application.dll
+  VarthexComanda.Domain.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Domain.Tests\bin\Release\net10.0\VarthexComanda.Domain.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Domain.Tests\bin\Release\net10.0\VarthexComanda.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  VarthexComanda.Application.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Application.Tests\bin\Release\net10.0\VarthexComanda.Application.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Application.Tests\bin\Release\net10.0\VarthexComanda.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+  VarthexComanda.Servidor -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Servidor\bin\Release\net10.0\VarthexComanda.Servidor.dll
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  VarthexComanda.Infrastructure -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Infrastructure\bin\Release\net10.0\VarthexComanda.Infrastructure.dll
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:     4, Ignorado:     0, Total:     4, Duração: 225 ms - VarthexComanda.Domain.Tests.dll (net10.0)
+  VarthexComanda.MassaMinima -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\bin\Release\net10.0\VarthexComanda.MassaMinima.dll
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:   160, Ignorado:     0, Total:   160, Duração: 1 s - VarthexComanda.Application.Tests.dll (net10.0)
+  VarthexComanda.Infrastructure.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\bin\Release\net10.0\VarthexComanda.Infrastructure.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\bin\Release\net10.0\VarthexComanda.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  VarthexComanda.Desktop -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Desktop\bin\Release\net10.0-windows\VarthexComanda.dll
+[xUnit.net 00:00:04.38]     VarthexComanda.Infrastructure.Tests.Atendimento.TipoPedidoTests.ModeloDaReleaseNaoTemMigracoesPendentesNemComplementos [FAIL]
+  Com falha VarthexComanda.Infrastructure.Tests.Atendimento.TipoPedidoTests.ModeloDaReleaseNaoTemMigracoesPendentesNemComplementos [220 ms]
+  Mensagem de erro:
+   Assert.DoesNotContain() Failure: Filter matched in collection
+                                                                                                          ↓ (pos 14)
+Collection: [···, "20261023005913_AddRecebimentosComandaVenda", "20261023232145_AddStatusPreparoCozinha", "20261025155033_AddComplementosProduto", "20261025161634_AddCatalogoComplementos", "20261025171344_AddEstoqueComplementos", ···]
+  Rastreamento de pilha:
+     at VarthexComanda.Infrastructure.Tests.Atendimento.TipoPedidoTests.ModeloDaReleaseNaoTemMigracoesPendentesNemComplementos() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Atendimento\TipoPedidoTests.cs:line 29
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:19.53]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\") [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local") [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "   ") [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\") [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda") [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\USERS\\<usuario>\\APPDATA\\LOCAL\\VARTHEXCOMANDA") [FAIL]
+[xUnit.net 00:00:19.54]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [FAIL]
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "   ") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\USERS\\<usuario>\\APPDATA\\LOCAL\\VARTHEXCOMANDA") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:19.55]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>") [FAIL]
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:19.55]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [FAIL]
+[xUnit.net 00:00:19.55]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "") [FAIL]
+[xUnit.net 00:00:19.55]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [FAIL]
+[xUnit.net 00:00:19.55]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "c:\\users\\<usuario>\\appdata\\local\\varthexcomanda") [FAIL]
+[xUnit.net 00:00:19.55]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.LinhaDeComando_RecusaComCodigoDeSaidaDiferenteDeZeroEMensagemClara [FAIL]
+[xUnit.net 00:00:19.56]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.BancoGerado_TemIntegridadeOk_SemMigracoesPendentes_ESemViolacaoDeChaveEstrangeira [FAIL]
+[xUnit.net 00:00:19.56]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.Fotos_SaoPngsSinteticosComNomeGuidEmFotos_EOsDemaisProdutosFicamSemFoto [FAIL]
+[xUnit.net 00:00:19.56]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.PastaTemporariaNova_ENomeComPrefixoParecido_NaoSaoRecusados [FAIL]
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "C:\\Users\\<usuario>\\AppData\\Local\\VarthexComanda\\"···) [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.CaminhosProibidos_SaoRecusadosSemAcessoAoDisco(pasta: "c:\\users\\<usuario>\\appdata\\local\\varthexcomanda") [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.LinhaDeComando_RecusaComCodigoDeSaidaDiferenteDeZeroEMensagemClara [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.BancoGerado_TemIntegridadeOk_SemMigracoesPendentes_ESemViolacaoDeChaveEstrangeira [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.Fotos_SaoPngsSinteticosComNomeGuidEmFotos_EOsDemaisProdutosFicamSemFoto [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.PastaTemporariaNova_ENomeComPrefixoParecido_NaoSaoRecusados [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:19.56]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.GerarDeNovoComForcar_ReproduzOMesmoConteudo_EPreservaArquivosAlheios [FAIL]
+[xUnit.net 00:00:19.56]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.PastaQueEUmArquivo_ERecusada [FAIL]
+[xUnit.net 00:00:19.56]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.ComandasAbertas_TemPerfisDiferentes_UmItem_MuitosItens_ItensRepetidos [FAIL]
+[xUnit.net 00:00:19.57]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.TresBackups_ValidoAntigoECorrompido_SaoClassificadosPeloValidarReal [FAIL]
+[xUnit.net 00:00:19.57]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.Historico_TemNoventaDiasDeVendas_EmHorarioComercialDeBrasilia_ComFechamentosEAbandonos [FAIL]
+[xUnit.net 00:00:19.57]     VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.ContagensExatasDoDesign_Categorias_Produtos_NumerosDeComanda [FAIL]
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.GerarDeNovoComForcar_ReproduzOMesmoConteudo_EPreservaArquivosAlheios [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.PastaQueEUmArquivo_ERecusada [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.ComandasAbertas_TemPerfisDiferentes_UmItem_MuitosItens_ItensRepetidos [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.TresBackups_ValidoAntigoECorrompido_SaoClassificadosPeloValidarReal [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.Historico_TemNoventaDiasDeVendas_EmHorarioComercialDeBrasilia_ComFechamentosEAbandonos [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.ContagensExatasDoDesign_Categorias_Produtos_NumerosDeComanda [1 ms]
+  Mensagem de erro:
+   Class fixture type 'VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests+MassaGerada' threw in its constructor
+---- System.InvalidOperationException : Falha ao gerar a massa: O número da comanda deve ser no mínimo 100.
+  Rastreamento de pilha:
+  
+----- Inner Stack Trace -----
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Exigir[T](Resultado`1 resultado) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 486
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AbrirEm(Servicos s, RelogioDoGerador relogio, DateTime abertaLocal, Int32 numero) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 259
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.AtenderEEncerrar(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime abertaLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 213
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.SimularHistorico(Servicos s, RelogioDoGerador relogio, List`1 produtos, DateTime hojeLocal, Random rnd) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 200
+   at VarthexComanda.MassaMinima.MassaMinimaGerador.Gerar(String pastaRaiz, DateTime agoraUtc, Boolean forcar) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\MassaMinimaGerador.cs:line 94
+   at VarthexComanda.Infrastructure.Tests.Homologacao.MassaMinimaTests.MassaGerada..ctor() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\Homologacao\MassaMinimaTests.cs:line 30
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Com falha! – Com falha:    24, Aprovado:   311, Ignorado:     0, Total:   335, Duração: 33 s - VarthexComanda.Infrastructure.Tests.dll (net10.0)
+  VarthexComanda.Servidor.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\bin\Release\net10.0\VarthexComanda.Servidor.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\bin\Release\net10.0\VarthexComanda.Servidor.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\AtendimentoTecladoXamlTests.cs(34,25): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj]
+C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\AtendimentoTecladoXamlTests.cs(38,21): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.401\Microsoft.Common.CurrentVersion.targets(5455,5): error MSB3030: não foi possível copiar o arquivo "C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\demo-restaurante\catalogo.json" porque ele não foi encontrado. [C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.401\Microsoft.Common.CurrentVersion.targets(5455,5): error MSB3030: não foi possível copiar o arquivo "C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\demo\catalogo.json" porque ele não foi encontrado. [C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj]
+[xUnit.net 00:00:02.96]     VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer [FAIL]
+  Com falha VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer [162 ms]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: Created
+Actual:   Conflict
+  Rastreamento de pilha:
+     at VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 109
+   at VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 120
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.20]     VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo [FAIL]
+  Com falha VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo [122 ms]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: Created
+Actual:   Conflict
+  Rastreamento de pilha:
+     at VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 213
+   at VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 221
+--- End of stack trace from previous location ---
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Com falha! – Com falha:     2, Aprovado:    31, Ignorado:     0, Total:    33, Duração: 5 s - VarthexComanda.Servidor.Tests.dll (net10.0)
+Exit: 1; duração: 63.9989438s

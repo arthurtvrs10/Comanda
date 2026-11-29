@@ -1,0 +1,26 @@
+Início UTC: 2026-11-29T14:54:42.3165933Z; comando: dotnet test tests/VarthexComanda.Servidor.Tests -c Release --no-build --filter 'FullyQualifiedName~ComandaEItemPersistemUmaVez|FullyQualifiedName~FilaObservaRecebimento'
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\bin\Release\net10.0\VarthexComanda.Servidor.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+[xUnit.net 00:00:02.08]     VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer [FAIL]
+[xUnit.net 00:00:02.30]     VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo [FAIL]
+  Com falha VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer [1 s]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: Created
+Actual:   Conflict
+  Rastreamento de pilha:
+     at VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 109
+   at VarthexComanda.Servidor.Tests.ServidorLocalTests.ComandaEItemPersistemUmaVezAoRepetirOuConcorrer() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 120
+--- End of stack trace from previous location ---
+  Com falha VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo [212 ms]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: Created
+Actual:   Conflict
+  Rastreamento de pilha:
+     at VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 213
+   at VarthexComanda.Servidor.Tests.ServidorLocalTests.FilaObservaRecebimentoRealSemRepetirGravacaoNemGuardarConteudo() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Servidor.Tests\ServidorLocalTests.cs:line 221
+--- End of stack trace from previous location ---
+
+Com falha! – Com falha:     2, Aprovado:     0, Ignorado:     0, Total:     2, Duração: 2 s - VarthexComanda.Servidor.Tests.dll (net10.0)
+Exit: 1; duração: 3.6722931s

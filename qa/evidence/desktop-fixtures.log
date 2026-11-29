@@ -1,0 +1,48 @@
+Início UTC: 2026-11-29T14:54:43.3533027Z; comando: Copy-Item -LiteralPath ./demo,./demo-restaurante -Destination .. -Recurse; dotnet test tests/VarthexComanda.Desktop.Tests -c Release --no-restore --blame-hang-timeout 45s
+  VarthexComanda.Domain -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Domain\bin\Release\net10.0\VarthexComanda.Domain.dll
+  VarthexComanda.Application -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Application\bin\Release\net10.0\VarthexComanda.Application.dll
+  VarthexComanda.Domain.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Domain.Tests\bin\Release\net10.0\VarthexComanda.Domain.Tests.dll
+  VarthexComanda.Application.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Application.Tests\bin\Release\net10.0\VarthexComanda.Application.Tests.dll
+  VarthexComanda.Servidor -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Servidor\bin\Release\net10.0\VarthexComanda.Servidor.dll
+  VarthexComanda.Infrastructure -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Infrastructure\bin\Release\net10.0\VarthexComanda.Infrastructure.dll
+  VarthexComanda.MassaMinima -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tools\VarthexComanda.MassaMinima\bin\Release\net10.0\VarthexComanda.MassaMinima.dll
+  VarthexComanda.Desktop -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Desktop\bin\Release\net10.0-windows\VarthexComanda.dll
+  VarthexComanda.Infrastructure.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Infrastructure.Tests\bin\Release\net10.0\VarthexComanda.Infrastructure.Tests.dll
+  VarthexComanda.Desktop.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\bin\Release\net10.0-windows\VarthexComanda.Desktop.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\bin\Release\net10.0-windows\VarthexComanda.Desktop.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+[xUnit.net 00:00:35.04]     VarthexComanda.Desktop.Tests.ServicoLicencaTests.DialogoAtivaChaveEFechaComSucesso [FAIL]
+  Com falha VarthexComanda.Desktop.Tests.ServicoLicencaTests.DialogoAtivaChaveEFechaComSucesso [35 ms]
+  Mensagem de erro:
+   System.InvalidOperationException : Sequence contains more than one matching element
+  Rastreamento de pilha:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+   at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at VarthexComanda.Desktop.Tests.ServicoLicencaTests.<DialogoAtivaChaveEFechaComSucesso>b__10_0() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\ServicoLicencaTests.cs:line 63
+   at VarthexComanda.Desktop.Tests.Xaml.ThreadingHelper.<>c__DisplayClass2_0.<EmSta>b__0() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\ThreadingHelper.cs:line 44
+--- End of stack trace from previous location ---
+   at VarthexComanda.Desktop.Tests.Xaml.ThreadingHelper.EmSta(Action acao) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\ThreadingHelper.cs:line 52
+   at VarthexComanda.Desktop.Tests.ServicoLicencaTests.DialogoAtivaChaveEFechaComSucesso() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\ServicoLicencaTests.cs:line 58
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:01:00.05]     VarthexComanda.Desktop.Tests.Homologacao.FluxoOperacionalCompletoTests.CelularKdsChamadasEntregaPagamentoMistoHistoricoEImpressosUsamMesmoBanco [FAIL]
+  Com falha VarthexComanda.Desktop.Tests.Homologacao.FluxoOperacionalCompletoTests.CelularKdsChamadasEntregaPagamentoMistoHistoricoEImpressosUsamMesmoBanco [127 ms]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: Created
+Actual:   Conflict
+  Rastreamento de pilha:
+     at VarthexComanda.Desktop.Tests.Homologacao.FluxoOperacionalCompletoTests.<>c.<CelularKdsChamadasEntregaPagamentoMistoHistoricoEImpressosUsamMesmoBanco>b__1_0() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Homologacao\FluxoOperacionalCompletoTests.cs:line 39
+   at VarthexComanda.Desktop.Tests.Xaml.ThreadingHelper.<>c__DisplayClass2_0.<EmSta>b__0() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\ThreadingHelper.cs:line 44
+--- End of stack trace from previous location ---
+   at VarthexComanda.Desktop.Tests.Xaml.ThreadingHelper.EmSta(Action acao) in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\ThreadingHelper.cs:line 39
+   at VarthexComanda.Desktop.Tests.Homologacao.FluxoOperacionalCompletoTests.CelularKdsChamadasEntregaPagamentoMistoHistoricoEImpressosUsamMesmoBanco() in C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\tests\VarthexComanda.Desktop.Tests\Homologacao\FluxoOperacionalCompletoTests.cs:line 32
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Com falha! – Com falha:     2, Aprovado:   512, Ignorado:     0, Total:   514, Duração: 1 m 39 s - VarthexComanda.Desktop.Tests.dll (net10.0)
+Exit: 1; duração: 105.6798601s

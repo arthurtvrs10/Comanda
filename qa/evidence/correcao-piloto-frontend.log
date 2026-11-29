@@ -1,0 +1,28 @@
+Início UTC: 2026-11-29T15:02:07.2014110Z; npm ci --ignore-scripts --no-audit --no-fund; npm run build; npm audit --omit=dev
+
+added 21 packages in 48s
+
+> build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 32ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 2ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+✓ Generating static pages using 4 workers (3/3) in 813ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+found 0 vulnerabilities
+Exit: 0; duração: 57.255568s

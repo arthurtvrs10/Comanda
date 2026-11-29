@@ -1,0 +1,7 @@
+Início UTC: 2026-11-29T14:52:53.6647952Z; comando: pwsh -NoProfile -File ./test.ps1
+Java: planos antigos e personalizados, renova��o, QR, datas e entradas inv�lidas verificados; apenas chaves sint�ticas.
+.NET: 4 licenças Java aceitas, datas e nomes preservados, 3 vencimentos rejeitados.
+.NET: 3 licenças personalizadas aceitas, renovação já utilizável, limites de vencimento e outra máquina verificados.
+.NET: 6 planos do emissor Windows emitidos e aceitos com chave sintética.
+Java: 6 licen�as Windows verificadas, com per�odos equivalentes e assinaturas compat�veis.
+Exit: 0; duração: 19.7732924s

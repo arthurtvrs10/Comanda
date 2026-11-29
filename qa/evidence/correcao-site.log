@@ -1,0 +1,45 @@
+Início UTC: 2026-11-29T15:02:09.1273674Z; npm ci --ignore-scripts --no-audit --no-fund; npm run lint; npm run build; npm run typecheck; npm audit --omit=dev
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 362 packages in 47s
+
+> comanda-site@1.0.0 lint
+> eslint app components lib next.config.ts
+
+
+> comanda-site@1.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 113ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.8s
+  Running TypeScript ...
+  Finished TypeScript in 2.7s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/8) ...
+  Generating static pages using 9 workers (2/8) 
+  Generating static pages using 9 workers (4/8) 
+  Generating static pages using 9 workers (6/8) 
+✓ Generating static pages using 9 workers (8/8) in 1166ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /manifest.webmanifest
+├ ○ /privacidade
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+└ ○ /termos
+
+
+○  (Static)  prerendered as static content
+
+
+> comanda-site@1.0.0 typecheck
+> tsc --noEmit
+
+found 0 vulnerabilities
+Exit: 0; duração: 73.2968206s

@@ -1,0 +1,53 @@
+Início UTC: 2026-11-29T15:02:07.0921725Z; dotnet test VarthexComanda.slnx -c Release -p:NuGetAudit=false -p:RestoreIgnoreFailedSources=true --blame-hang-timeout 45s
+  Determinando os projetos a serem restaurados...
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Domain\VarthexComanda.Domain.csproj restaurado (em 125 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Application\VarthexComanda.Application.csproj restaurado (em 178 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Servidor\VarthexComanda.Servidor.csproj restaurado (em 178 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tools\VarthexComanda.Licencas\VarthexComanda.Licencas.csproj restaurado (em 178 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Domain.Tests\VarthexComanda.Domain.Tests.csproj restaurado (em 197 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Application.Tests\VarthexComanda.Application.Tests.csproj restaurado (em 197 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Desktop\VarthexComanda.Desktop.csproj restaurado (em 261 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Infrastructure.Tests\VarthexComanda.Infrastructure.Tests.csproj restaurado (em 261 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tools\VarthexComanda.MassaMinima\VarthexComanda.MassaMinima.csproj restaurado (em 260 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj restaurado (em 265 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Servidor.Tests\VarthexComanda.Servidor.Tests.csproj restaurado (em 263 ms).
+  C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Infrastructure\VarthexComanda.Infrastructure.csproj restaurado (em 379 ms).
+  VarthexComanda.Domain -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Domain\bin\Release\net10.0\VarthexComanda.Domain.dll
+  VarthexComanda.Application -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Application\bin\Release\net10.0\VarthexComanda.Application.dll
+  VarthexComanda.Domain.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Domain.Tests\bin\Release\net10.0\VarthexComanda.Domain.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Domain.Tests\bin\Release\net10.0\VarthexComanda.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  VarthexComanda.Servidor -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Servidor\bin\Release\net10.0\VarthexComanda.Servidor.dll
+  VarthexComanda.Application.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Application.Tests\bin\Release\net10.0\VarthexComanda.Application.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Application.Tests\bin\Release\net10.0\VarthexComanda.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+  VarthexComanda.Infrastructure -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Infrastructure\bin\Release\net10.0\VarthexComanda.Infrastructure.dll
+1 arquivos de teste no total corresponderam ao padrão especificado.
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:     4, Ignorado:     0, Total:     4, Duração: 333 ms - VarthexComanda.Domain.Tests.dll (net10.0)
+  VarthexComanda.MassaMinima -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tools\VarthexComanda.MassaMinima\bin\Release\net10.0\VarthexComanda.MassaMinima.dll
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:   160, Ignorado:     0, Total:   160, Duração: 1 s - VarthexComanda.Application.Tests.dll (net10.0)
+  VarthexComanda.Infrastructure.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Infrastructure.Tests\bin\Release\net10.0\VarthexComanda.Infrastructure.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Infrastructure.Tests\bin\Release\net10.0\VarthexComanda.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  VarthexComanda.Desktop -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\src\VarthexComanda.Desktop\bin\Release\net10.0-windows\VarthexComanda.dll
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:   335, Ignorado:     0, Total:   335, Duração: 50 s - VarthexComanda.Infrastructure.Tests.dll (net10.0)
+  VarthexComanda.Servidor.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Servidor.Tests\bin\Release\net10.0\VarthexComanda.Servidor.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Servidor.Tests\bin\Release\net10.0\VarthexComanda.Servidor.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\AtendimentoTecladoXamlTests.cs(34,25): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj]
+C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\Xaml\AtendimentoTecladoXamlTests.cs(38,21): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\VarthexComanda.Desktop.Tests.csproj]
+  VarthexComanda.Desktop.Tests -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\bin\Release\net10.0-windows\VarthexComanda.Desktop.Tests.dll
+Execução de teste para C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-reteste-fbaa84af-17a8-43b3-963f-6e8b22e4cff3\source\windows\tests\VarthexComanda.Desktop.Tests\bin\Release\net10.0-windows\VarthexComanda.Desktop.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:    33, Ignorado:     0, Total:    33, Duração: 5 s - VarthexComanda.Servidor.Tests.dll (net10.0)
+Coletor de dados 'Blame' mensagem: A execução de todos os testes foi concluída. O arquivo de sequência não será gerado..
+
+Aprovado!  – Com falha:     0, Aprovado:   514, Ignorado:     0, Total:   514, Duração: 1 m 29 s - VarthexComanda.Desktop.Tests.dll (net10.0)
+Exit: 0; duração: 163.302572s

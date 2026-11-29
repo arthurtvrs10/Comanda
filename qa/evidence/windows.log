@@ -1,0 +1,8 @@
+Início UTC: 2026-11-29T14:52:03.7907808Z; comando: dotnet test VarthexComanda.slnx -c Release -p:NuGetAudit=false --ignore-failed-sources --blame-hang-timeout 45s
+MSBUILD : error MSB1001: Opção desconhecida.
+    Linha de comando completa: 'C:\Program Files\dotnet\sdk\10.0.401\MSBuild.exe -maxcpucount --verbosity:m -tlp:default=auto --property:VSTestBlameHang=true --property:VSTestBlameHangTimeout=45s --property:VSTestNoLogo=true --property:Configuration=Release --property:NuGetInteractive=false --property:NuGetAudit=false --property:VSTestArtifactsProcessingMode=collect --property:VSTestSessionCorrelationId=15044_3174e420-1b6c-4ae6-b7ff-594c08b1202e --restoreProperty:VSTestBlameHang=true --restoreProperty:VSTestBlameHangTimeout=45s --restoreProperty:VSTestNoLogo=true --restoreProperty:Configuration=Release --restoreProperty:NuGetInteractive=false --restoreProperty:NuGetAudit=false --restoreProperty:VSTestArtifactsProcessingMode=collect --restoreProperty:VSTestSessionCorrelationId=15044_3174e420-1b6c-4ae6-b7ff-594c08b1202e --restoreProperty:EnableDefaultCompileItems=false --restoreProperty:EnableDefaultEmbeddedResourceItems=false --restoreProperty:EnableDefaultNoneItems=false --target:VSTest --nologo -nodereuse:false VarthexComanda.slnx --ignore-failed-sources -restore -distributedlogger:Microsoft.DotNet.Cli.Commands.MSBuild.MSBuildLogger,C:\Program Files\dotnet\sdk\10.0.401\dotnet.dll*Microsoft.DotNet.Cli.Commands.MSBuild.MSBuildForwardingLogger,C:\Program Files\dotnet\sdk\10.0.401\dotnet.dll'
+  Comutadores acrescentados por arquivos de resposta:
+Opção: --ignore-failed-sources
+
+Para obter a sintaxe da opção, digite "MSBuild -help"
+Exit: 1; duração: 0.3059139s

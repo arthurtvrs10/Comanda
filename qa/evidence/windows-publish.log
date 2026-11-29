@@ -1,0 +1,8 @@
+Início UTC: 2026-11-29T14:55:12.1008413Z; dotnet publish src/VarthexComanda.Desktop/VarthexComanda.Desktop.csproj -c Release --no-restore --self-contained false
+  VarthexComanda.Domain -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Domain\bin\Release\net10.0\VarthexComanda.Domain.dll
+  VarthexComanda.Application -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Application\bin\Release\net10.0\VarthexComanda.Application.dll
+  VarthexComanda.Infrastructure -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Infrastructure\bin\Release\net10.0\VarthexComanda.Infrastructure.dll
+  VarthexComanda.Servidor -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Servidor\bin\Release\net10.0\VarthexComanda.Servidor.dll
+  VarthexComanda.Desktop -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\windows\src\VarthexComanda.Desktop\bin\Release\net10.0-windows\VarthexComanda.dll
+  VarthexComanda.Desktop -> C:\Users\<usuario>\Desktop\VComanda\windows\outputs\qa-ced5209d-66a5-4e7c-a781-7835903fb79a\source\qa-publish\
+Exit: 0; duração: 2.3896386s

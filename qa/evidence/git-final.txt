@@ -1,0 +1,4 @@
+## main...origin/main
+?? compartilhado/planejamento-web/doc_springweb/04-ux/VComanda-atendimento.svg
+?? qa/
+?? web/

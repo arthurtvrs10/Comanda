@@ -1,0 +1,6 @@
+Início UTC: 2026-11-29T15:04:23.1433430Z; Next production HTTP smoke em porta efêmera de loopback
+✓ Running next.config.ts took 44ms
+/ 200 57214 caracteres
+/termos 200 30110 caracteres
+/privacidade 200 30188 caracteres
+Exit: 0

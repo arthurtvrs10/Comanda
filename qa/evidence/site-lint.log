@@ -1,0 +1,6 @@
+Início UTC: 2026-11-29T14:53:54.4541696Z; npm run lint
+
+> comanda-site@1.0.0 lint
+> eslint app components lib next.config.ts
+
+Exit: 0; duração: 8.1047431s

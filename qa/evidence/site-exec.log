@@ -1,0 +1,5 @@
+Início UTC: 2026-11-29T14:52:53.4339664Z; comando: npm ci --offline --ignore-scripts --no-audit --no-fund
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 362 packages in 44s
+Exit: 0; duração: 44.3668669s

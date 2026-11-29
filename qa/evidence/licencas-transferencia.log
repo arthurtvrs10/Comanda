@@ -1,0 +1,3 @@
+Início UTC: 2026-11-29T14:52:04.0359386Z; comando: node --test test/transfer.test.mjs
+Could not find 'test/transfer.test.mjs'
+Exit: 1; duração: 0.0774894s

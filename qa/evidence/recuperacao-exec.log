@@ -1,0 +1,26 @@
+Início UTC: 2026-11-29T14:52:53.2941733Z; comando: node --test test/worker.test.mjs
+✔ cadastro verificado, reset assinado, destinatário fixo e uso único (58.248ms)
+✔ não permite substituir segredo de instalação existente (5.8472ms)
+✔ código errado bloqueia após cinco tentativas; código não fica em texto no banco (8.9873ms)
+✔ quinta tentativa ainda permite código correto (8.6696ms)
+✔ expiração, cooldown móvel e reenvio invalidam código anterior (5.5057ms)
+✔ cadastro de e-mail não verificado não permite reset (3.3656ms)
+✔ troca de e-mail invalida desafios de recuperação anteriores (5.6049ms)
+✔ apenas uma confirmação concorrente recebe autorização (7.8781ms)
+✔ orçamento diário impede envio acima da margem gratuita (3.5369ms)
+✔ limite mensal usa calendário UTC e limpeza remove expirados (3.401ms)
+✔ falha de provedor invalida código, não vaza erro ou segredo (3.6461ms)
+✔ Resend usa destinatário, idempotência e conteúdo correto sem enviar senha (1.2801ms)
+✔ rota não disponível, serviço não configurado, dados inválidos e corpo grande (2.7868ms)
+✔ código tem seis números e destinatário é mascarado (0.3298ms)
+✔ bundle do dashboard mantém saúde e bloqueio dos envios não configurados (4.025ms)
+✔ migração inicial pode ser reaplicada após criação pelo painel (1.2705ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.9166
+Exit: 0; duração: 0.3182013s
