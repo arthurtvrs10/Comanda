@@ -226,7 +226,7 @@ public partial class MainWindow : Window
     {
         if(_janelasInternas.TryGetValue(view,out var existente))return existente;
         var titulo=view==_atendimentoView?"Mesas / comandas":view==_balcaoView?"Balcão":view==_produtosView?"Produtos":view==_historicoView?"Histórico de vendas":view==_historicoPedidosView?"Histórico de pedidos":view==_registrosView?"Logs e fila de eventos":view==_cozinhaView?"Cozinha (KDS)":view==_backupView?"Backup e restauração":"Configurações";
-        var janela=new JanelaInterna(titulo,view,view==_historicoPedidosView?0:view==_atendimentoView?760:720,view==_historicoPedidosView?0:view==_atendimentoView||view==_registrosView?540:360);
+        var janela=new JanelaInterna(titulo,view,(view==_historicoPedidosView||view==_cozinhaView)?0:view==_atendimentoView?760:720,(view==_historicoPedidosView||view==_cozinhaView)?0:view==_atendimentoView||view==_registrosView?540:360);
         if(view==_atendimentoView)
         {
             void AjustarMinimoAtendimento()=>janela.DefinirMinimoConteudo(_atendimentoView.ViewModel.ComandaAtual is null?0:760,_atendimentoView.ViewModel.ComandaAtual is null?0:540);
@@ -506,7 +506,8 @@ public partial class MainWindow : Window
         if (_bloqueado || (PermissaoDaTela(view) is { } permissao && !PermiteColaborador(permissao))) return;
         var janela=ObterJanela(view);
         ConteudoPrincipal.Abrir(janela);
-        if(ReferenceEquals(view,_cozinhaView))
+        if(ReferenceEquals(view,_cozinhaView) || ReferenceEquals(view,_atendimentoView) || ReferenceEquals(view,_balcaoView)
+            || ReferenceEquals(view,_produtosView) || ReferenceEquals(view,_historicoView) || ReferenceEquals(view,_historicoPedidosView))
         {
             WindowState=WindowState.Maximized;
             if(!janela.Maximizada)janela.AlternarMaximizar();

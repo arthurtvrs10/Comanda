@@ -36,6 +36,7 @@ public sealed class GerenciadorPainelSenhas : IDisposable
             _chamador=new JanelaChamadorSenhas(this) { Owner=owner };
             _chamador.Closed+=(_,_)=>_chamador=null;
         }
+        _chamador.WindowState=WindowState.Maximized;
         _chamador.Show();_chamador.Activate();
     }
     public void Salvar()
