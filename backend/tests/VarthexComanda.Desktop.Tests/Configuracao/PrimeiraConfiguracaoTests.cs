@@ -35,7 +35,7 @@ public sealed class PrimeiraConfiguracaoTests
     }
     [Fact] public void NaoReduzFaixaComPedidoAberto()
     {
-        using var banco=new BancoDeHomologacao();new EfComandaRepository(banco.Fabrica).AbrirComanda(100,DateTime.UtcNow);var e=Pronto();Assert.Throws<InvalidOperationException>(()=>Servico(banco).Concluir(e));
+        using var banco=new BancoDeHomologacao();new EfComandaRepository(banco.Fabrica).AbrirComanda(999,DateTime.UtcNow);var e=Pronto();Assert.Throws<InvalidOperationException>(()=>Servico(banco).Concluir(e));
     }
     [Fact] public void PreservaSegurancaEOutrasPreferenciasAoReabrir()
     {

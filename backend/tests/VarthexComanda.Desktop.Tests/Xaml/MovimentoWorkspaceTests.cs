@@ -45,6 +45,7 @@ public class MovimentoWorkspaceTests(ITestOutputHelper saida)
             var raiz=new PainelMedido();var area=new AreaTrabalhoInterna();raiz.Children.Add(area);
             var outra=new JanelaInterna("Outra janela",new TextBox{Text="Pedido preservado"});
             area.Abrir(janela);area.Abrir(outra);area.Ativar(janela);
+            if(janela.Maximizada)janela.AlternarMaximizar();
             raiz.Measure(new Size(1920,1000));raiz.Arrange(new Rect(0,0,1920,1000));raiz.UpdateLayout();
             if(view is CozinhaView kds)Assert.NotEmpty(kds.ViewModel.Pedidos);
             else if(view is AtendimentoView atendimento)Assert.NotEmpty(atendimento.ViewModel.Slots);

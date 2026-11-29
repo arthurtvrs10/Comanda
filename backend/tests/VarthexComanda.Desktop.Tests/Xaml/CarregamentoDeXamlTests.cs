@@ -449,6 +449,8 @@ public class CarregamentoDeXamlTests
                     // As duas telas continuam abertas e podem ocupar posições independentes.
                     Assert.Equal(2,conteudo.Janelas.Count);
                     raiz.Measure(new Size(1920,1080));raiz.Arrange(new Rect(0,0,1920,1080));raiz.UpdateLayout();
+                    if(janelaAtendimento.Maximizada)janelaAtendimento.AlternarMaximizar();
+                    if(janelaProdutos.Maximizada)janelaProdutos.AlternarMaximizar();
                     AreaTrabalhoInternaTests.Redimensionar(janelaAtendimento,"inferior direita",-400,-180);
                     AreaTrabalhoInternaTests.Mover(janelaAtendimento,-500,-300);
                     AreaTrabalhoInternaTests.Redimensionar(janelaProdutos,"inferior direita",-400,-180);
