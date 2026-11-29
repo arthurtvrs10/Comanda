@@ -16,7 +16,7 @@ public sealed record ImpressoraWindows(string Nome, string Caminho, bool Compart
 
 public sealed class JanelaImpressoras : Window
 {
-    private const string Caixa = "Impressora do Caixa (Este PC)";
+    private const string Destinos = "Caixa e cozinha";
     private const string Layout = "Layout do ticket";
     private readonly ConfiguracoesImpressaoService _service;
     private readonly PreferenciasImpressao _preferencias;
@@ -26,10 +26,8 @@ public sealed class JanelaImpressoras : Window
     private readonly ListBox _locais = new() { MinWidth = 190 };
     private readonly StackPanel _form = new() { Margin = new Thickness(18, 12, 12, 12) };
     private readonly TextBlock _mensagem = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
-    private readonly Button _teste = new() { Content = "Testar impressora", MinWidth = 132, Margin = new Thickness(0, 0, 8, 0) };
     private IReadOnlyList<ImpressoraWindows> _impressoras = [];
     private string _snapshot;
-    private bool _mostrando;
     private readonly ContentControl _areaEditor=new(){HorizontalContentAlignment=HorizontalAlignment.Stretch,VerticalContentAlignment=VerticalAlignment.Stretch};
     private JanelaLayoutTicket? _layoutEditor;
     private FrameworkElement? _layoutConteudo;
@@ -54,9 +52,9 @@ public sealed class JanelaImpressoras : Window
         var raiz = new Grid { Margin = new Thickness(10) }; raiz.SetResourceReference(Panel.BackgroundProperty, "Canvas");
         raiz.RowDefinitions.Add(new() { Height = new GridLength(1, GridUnitType.Star) }); raiz.RowDefinitions.Add(new() { Height = GridLength.Auto });
         var area = new Grid(); area.ColumnDefinitions.Add(new() { Width = new GridLength(235) }); area.ColumnDefinitions.Add(new() { Width = new GridLength(1, GridUnitType.Star) });
-        var lateral = new DockPanel(); var legenda = new TextBlock { Text = "Locais", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) }; DockPanel.SetDock(legenda, Dock.Top); lateral.Children.Add(legenda);
+        var lateral = new DockPanel(); var legenda = new TextBlock { Text = "Configuração de impressão", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) }; DockPanel.SetDock(legenda, Dock.Top); lateral.Children.Add(legenda);
         lateral.Children.Add(_locais); area.Children.Add(lateral);
-        foreach (var nome in new[] { Caixa }.Concat(_service.CarregarLocais().Select(x => x.Nome)).Append(Layout))
+        foreach (var nome in new[] { Destinos, Layout })
         {
             var item = new ListBoxItem { Tag = nome, Padding = new Thickness(8), MinHeight = 44, HorizontalContentAlignment = HorizontalAlignment.Stretch };
             var linha = new DockPanel(); var icone = new Path { Data = Geometry.Parse("M3,8 L3,2 13,2 13,8 M3,12 L1,12 1,6 15,6 15,12 13,12 M3,10 L13,10 13,15 3,15 Z M11,8 L13,8"), Width = 18, Height = 18, Stretch = Stretch.Uniform, StrokeThickness = 1.2, Margin = new Thickness(0, 0, 10, 0),VerticalAlignment=VerticalAlignment.Center };
@@ -67,15 +65,13 @@ public sealed class JanelaImpressoras : Window
         var scroll = new ScrollViewer { Content = _form, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };_scrollFormulario=scroll;_areaEditor.Content=scroll;Grid.SetColumn(_areaEditor, 1); area.Children.Add(_areaEditor);
         var moldura = new Border { Child = area, Padding = new Thickness(10), BorderThickness = new Thickness(1) }; moldura.SetResourceReference(Border.BorderBrushProperty, "Line"); raiz.Children.Add(moldura);
         var rodape = new DockPanel { Margin = new Thickness(0, 10, 0, 0) }; var botoes = new StackPanel { Orientation = Orientation.Horizontal };
-        _teste.Click += (_, _) => Executar(Testar); botoes.Children.Add(_teste);
         var salvar = new Button { Content = "Salvar", MinWidth = 94, IsDefault = true }; salvar.Click += (_, _) => Executar(Salvar); botoes.Children.Add(salvar);
         DockPanel.SetDock(botoes, Dock.Right); rodape.Children.Add(botoes); rodape.Children.Add(_mensagem); Grid.SetRow(rodape, 1); raiz.Children.Add(rodape); Content = raiz;
         _locais.SelectionChanged += (_, _) => Mostrar(); _locais.SelectedIndex = 0;
         Loaded += (_, _) => AtualizarImpressoras();
         Closing += (_, e) => { if (TemAlteracoes && !new Atendimento.JanelaConfirmador().Confirmar("Descartar alterações?", "As alterações de impressora ainda não foram salvas. Deseja descartá-las e fechar?")) e.Cancel = true; };
     }
-    private string LocalAtual => (_locais.SelectedItem as ListBoxItem)?.Tag as string ?? Caixa;
-    private PreferenciaImpressora Atual => LocalAtual == Caixa ? _preferencias.Caixa : _preferencias.Cozinhas[LocalAtual];
+    private string LocalAtual => (_locais.SelectedItem as ListBoxItem)?.Tag as string ?? Destinos;
     private void Executar(Action acao)
     {
         try { acao(); }
@@ -87,66 +83,99 @@ public sealed class JanelaImpressoras : Window
     }
     private void Mostrar()
     {
-        _mostrando = true; _form.Children.Clear();
+        _form.Children.Clear();
         if(LocalAtual==Layout)
         {
             if(_layoutEditor is null){_layoutEditor=new JanelaLayoutTicket(_service.LayoutTicket,true);_layoutEditor.DefinirPapel(_preferencias.Caixa.LarguraPapelMm);_layoutConteudo=new ScrollViewer {Content=_layoutEditor.ExtrairEditor(),VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};}
             _areaEditor.Content=_layoutConteudo;
-            _teste.IsEnabled=false;_mostrando=false;return;
+            return;
         }
         _areaEditor.Content=_scrollFormulario;
-        var saida = Atual;
-        _form.Children.Add(new TextBlock { Text = LocalAtual, FontSize = 17, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14), TextWrapping = TextWrapping.Wrap });
-        var modos = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
-        var opcoes = new List<(ModoImpressora Modo, string Texto)> { (ModoImpressora.Desativada, "Não utilizo"), (ModoImpressora.Instalada, "Impressoras instaladas"), (ModoImpressora.Compartilhada, "Compartilhadas") };
-        if (LocalAtual != Caixa) opcoes.Add((ModoImpressora.MesmaDoCaixa, "Mesma do caixa"));
-        foreach (var (modo, texto) in opcoes)
-        {
-            var radio = new RadioButton { Content = texto, IsChecked = saida.Modo == modo, GroupName = "SaidaImpressora", Margin = new Thickness(0, 0, 18, 0) };
-            radio.Checked += (_, _) => { if (_mostrando) return; saida.Modo = modo; Mostrar(); }; modos.Children.Add(radio);
-        }
-        _form.Children.Add(modos);
-        if(saida.Modo is ModoImpressora.Instalada or ModoImpressora.Compartilhada)
-        {
-            _form.Children.Add(new TextBlock { Text="Largura do papel térmico",Margin=new Thickness(0,0,0,4) });
-            var papel=new ComboBox { ItemsSource=new[]{58,80},SelectedItem=saida.LarguraPapelMm,Width=110,HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,0,0,12) };
-            System.Windows.Automation.AutomationProperties.SetName(papel,"Largura do papel em milímetros");
-            papel.SelectionChanged+=(_,_)=>{if(!_mostrando&&papel.SelectedItem is int mm){saida.LarguraPapelMm=mm;if(LocalAtual==Caixa)_layoutEditor?.DefinirPapel(mm);}};_form.Children.Add(papel);
-            Texto("Medidas em mm. A prévia permite comparar 58 e 80 mm antes de imprimir.");
-        }
-        if (saida.Modo == ModoImpressora.Desativada)
-        {
-            _form.Children.Add(new TextBlock { Text = LocalAtual == Caixa ? "Impressão desabilitada." : "Somente monitor de preparo.", FontSize = 19, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(10, 115, 10, 16), TextWrapping = TextWrapping.Wrap });
-        }
-        else if (saida.Modo == ModoImpressora.MesmaDoCaixa)
-        {
-            Texto(_preferencias.Caixa.Habilitada ? "Os cupons deste local usarão a impressora configurada para o caixa." : "A impressão do caixa está desabilitada. Configure-a para imprimir neste local.");
-        }
-        else
-        {
-            Texto(saida.Modo == ModoImpressora.Instalada ? "Selecione uma impressora instalada neste computador." : "Selecione uma conexão do Windows ou informe o caminho do compartilhamento.");
-            var nomes = _impressoras.Where(x => x.Compartilhada == (saida.Modo == ModoImpressora.Compartilhada)).ToList();
-            var seletor = new ComboBox { ItemsSource = nomes, DisplayMemberPath = nameof(ImpressoraWindows.Nome), SelectedItem = nomes.FirstOrDefault(x => x.Caminho.Equals(saida.Caminho, StringComparison.OrdinalIgnoreCase)), MaxWidth = 540, HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 0, 10) };
-            System.Windows.Automation.AutomationProperties.SetName(seletor, "Impressora");
-            seletor.SelectionChanged += (_, _) => { if (!_mostrando && seletor.SelectedItem is ImpressoraWindows selecionada) { saida.Caminho = selecionada.Caminho; Mostrar(); } }; _form.Children.Add(seletor);
-            if (saida.Modo == ModoImpressora.Compartilhada)
-            {
-                _form.Children.Add(new Label { Content = @"Caminho (\\computador\impressora)", Padding = new Thickness(0, 0, 0, 3) });
-                var caminho = new TextBox { Text = saida.Caminho, MaxLength = 260, Margin = new Thickness(0, 0, 0, 10) };
-                System.Windows.Automation.AutomationProperties.SetName(caminho, "Caminho da impressora compartilhada"); caminho.TextChanged += (_, _) => saida.Caminho = caminho.Text.Trim(); _form.Children.Add(caminho);
-            }
-            if (nomes.Count == 0) Texto("Nenhuma impressora deste tipo encontrada no Windows.");
-            if (!string.IsNullOrEmpty(saida.Caminho)) Texto("Selecionada: " + saida.Caminho);
-            var atualizar = new Button { Content = "Atualizar impressoras", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 8, 0, 8) }; atualizar.Click += (_, _) => AtualizarImpressoras(); _form.Children.Add(atualizar);
-            Texto("Salvar aplica a configuração. Para conferir a saída em papel, clique em Testar impressora.");
-        }
-        _teste.IsEnabled = saida.Habilitada && (saida.Modo != ModoImpressora.MesmaDoCaixa || _preferencias.Caixa.Habilitada);
-        _mostrando = false;
+        var atualizar = new Button { Content = "Atualizar lista de impressoras", HorizontalAlignment = HorizontalAlignment.Left };
+        atualizar.Click += (_, _) => AtualizarImpressoras();
+        MostrarDestino("Impressora do caixa", "Comprovantes e contas", _preferencias.Caixa, true);
+        foreach (var local in _service.CarregarLocais())
+            MostrarDestino(local.Nome, "Pedidos de preparo", _preferencias.Cozinhas[local.Nome], false);
+        atualizar.Margin = new Thickness(0, 16, 0, 0);
+        _form.Children.Add(atualizar);
     }
-    private void Texto(string texto) => _form.Children.Add(new TextBlock { Text = texto, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
-    private void Testar()
+
+    private sealed record OpcaoImpressao(string Nome, ModoImpressora Modo, string Caminho = "");
+
+    private void MostrarDestino(string nome, string descricao, PreferenciaImpressora saida, bool caixa)
     {
-        var configurada = Atual.Modo == ModoImpressora.MesmaDoCaixa ? _preferencias.Caixa : Atual;
+        if (!caixa) _form.Children.Add(new Separator { Margin = new Thickness(0, 16, 0, 12) });
+        _form.Children.Add(new TextBlock { Text = nome, FontSize = 17, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        _form.Children.Add(new TextBlock { Text = descricao, Margin = new Thickness(0, 2, 0, 6) });
+
+        var opcoes = new List<OpcaoImpressao> { new("Não imprimir", ModoImpressora.Desativada) };
+        if (!caixa) opcoes.Add(new("Usar impressora do caixa", ModoImpressora.MesmaDoCaixa));
+        opcoes.AddRange(_impressoras.Select(i => new OpcaoImpressao(i.Nome,
+            i.Compartilhada ? ModoImpressora.Compartilhada : ModoImpressora.Instalada, i.Caminho)));
+        var selecionada = opcoes.FirstOrDefault(i => i.Modo == saida.Modo &&
+            (!saida.Habilitada || saida.Modo == ModoImpressora.MesmaDoCaixa ||
+             string.Equals(i.Caminho, saida.Caminho, StringComparison.OrdinalIgnoreCase)));
+        if (selecionada is null)
+        {
+            selecionada = new(string.IsNullOrWhiteSpace(saida.Caminho) ? "Selecione uma impressora" : saida.Caminho,
+                saida.Modo, saida.Caminho);
+            opcoes.Add(selecionada);
+        }
+        opcoes.Add(new("Informar caminho de rede…", ModoImpressora.Compartilhada));
+
+        var seletor = new ComboBox { ItemsSource = opcoes, DisplayMemberPath = nameof(OpcaoImpressao.Nome), SelectedItem = selecionada, MinHeight = 36 };
+        System.Windows.Automation.AutomationProperties.SetName(seletor, nome);
+        _form.Children.Add(seletor);
+
+        var painel = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
+        _form.Children.Add(painel);
+        void MostrarAjustes(bool informarCaminho)
+        {
+            painel.Children.Clear();
+            if (informarCaminho)
+            {
+                painel.Children.Add(new TextBlock { Text = @"Caminho (\\computador\impressora)" });
+                var caminho = new TextBox { Text = saida.Caminho, MaxLength = 260 };
+                System.Windows.Automation.AutomationProperties.SetName(caminho, "Caminho da impressora compartilhada");
+                caminho.TextChanged += (_, _) => saida.Caminho = caminho.Text.Trim();
+                painel.Children.Add(caminho);
+            }
+            if (!saida.Habilitada) return;
+            var ajustes = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
+            if (saida.Modo != ModoImpressora.MesmaDoCaixa)
+            {
+                ajustes.Children.Add(new TextBlock { Text = "Largura do papel (mm)" });
+                var papel = new ComboBox { ItemsSource = new[] { 58, 80 }, SelectedItem = saida.LarguraPapelMm, Width = 110, HorizontalAlignment = HorizontalAlignment.Left };
+                System.Windows.Automation.AutomationProperties.SetName(papel, "Largura do papel em milímetros");
+                papel.SelectionChanged += (_, _) =>
+                {
+                    if (papel.SelectedItem is not int mm) return;
+                    saida.LarguraPapelMm = mm;
+                    if (caixa) _layoutEditor?.DefinirPapel(mm);
+                };
+                ajustes.Children.Add(papel);
+            }
+            var teste = new Button { Content = caixa ? "Testar caixa" : $"Testar {nome}", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 0) };
+            teste.Click += (_, _) => Executar(() => Testar(saida));
+            ajustes.Children.Add(teste);
+            painel.Children.Add(new Expander { Header = "Ajustes e teste", Content = ajustes });
+        }
+
+        seletor.SelectionChanged += (_, _) =>
+        {
+            if (seletor.SelectedItem is not OpcaoImpressao opcao) return;
+            saida.Modo = opcao.Modo;
+            saida.Caminho = opcao.Caminho;
+            _mensagem.Text = "";
+            MostrarAjustes(opcao.Modo == ModoImpressora.Compartilhada && opcao.Caminho.Length == 0);
+        };
+        MostrarAjustes(saida.Modo == ModoImpressora.Compartilhada &&
+            !_impressoras.Any(i => i.Compartilhada && string.Equals(i.Caminho, saida.Caminho, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private void Testar(PreferenciaImpressora saida)
+    {
+        var configurada = saida.Modo == ModoImpressora.MesmaDoCaixa ? _preferencias.Caixa : saida;
         ConfiguracoesImpressaoService.Validar(configurada, false);
         if (!configurada.Habilitada) throw new InvalidOperationException("A impressão está desabilitada.");
         _testar(configurada); _mensagem.Text = "Teste enviado à fila de impressão do Windows.";
