@@ -47,7 +47,7 @@ public class LogDeFalhasTests
         var confirmador = new FakeConfirmador { ProximaResposta = true };
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, produtos, relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -57,7 +57,7 @@ public class LogDeFalhasTests
             new PesquisarProdutos(produtos),
             confirmador,
             new FakeEncerramentoDialog(comandas, relogio),
-            new ObterConfiguracao(new FakeConfiguracaoRepository()),
+            new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada()),
             relogio,
             coletor?.Logger);
 

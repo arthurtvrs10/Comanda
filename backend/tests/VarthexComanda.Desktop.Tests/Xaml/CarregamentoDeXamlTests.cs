@@ -69,7 +69,7 @@ public class CarregamentoDeXamlTests
         var comandas = new FakeComandaRepository();
         var categorias = new FakeCategoriaRepository();
         var produtos = new FakeProdutoRepository();
-        var configuracoes = new FakeConfiguracaoRepository();
+        var configuracoes = FakeConfiguracaoRepository.ComFaixaLegada();
 
         var categoria = categorias.Salvar(new Categoria { Id = 0, Nome = "Bebidas", Ativo = true, CriadoEm = relogio.UtcNow, AtualizadoEm = relogio.UtcNow });
         var produto = produtos.Salvar(new Produto { Id = 0, CategoriaId = categoria.Id, Nome = "Refrigerante", PrecoCentavos = 500, Ativo = true, CriadoEm = relogio.UtcNow, AtualizadoEm = relogio.UtcNow });
