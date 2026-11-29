@@ -13,8 +13,6 @@ public class AbrirComandaTests
     public void BalcaoEscolhePrimeiroNumeroLivreSemMesaEPreservaPedidosExistentes()
     {
         var repo=new FakeComandaRepository();var relogio=new FakeClock();var config=new FakeConfiguracaoRepository();
-        config.Definir(NumeracaoComandasService.ChaveAtiva,"true",relogio.UtcNow);
-        config.Definir(NumeracaoComandasService.ChaveInicio,"100",relogio.UtcNow);
         config.Definir("comandas.quantidade_maxima","3",relogio.UtcNow);
         var caso=new AbrirComanda(repo,relogio,new ObterConfiguracao(config));
         var existente=caso.Executar(100).Valor!;repo.DefinirMesa(existente.Id,7);
@@ -33,10 +31,10 @@ public class AbrirComandaTests
     {
         var caso = new AbrirComanda(new FakeComandaRepository(), new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository()));
 
-        var resultado = caso.Executar(10);
+        var resultado = caso.Executar(100);
 
         Assert.True(resultado.Sucesso);
-        Assert.Equal(10, resultado.Valor!.Numero);
+        Assert.Equal(100, resultado.Valor!.Numero);
         Assert.Equal(StatusComanda.Aberta, resultado.Valor.Status);
     }
 
@@ -57,24 +55,24 @@ public class AbrirComandaTests
     {
         var repositorio = new FakeComandaRepository();
         var caso = new AbrirComanda(repositorio, new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository()));
-        caso.Executar(10);
+        caso.Executar(100);
 
-        var resultado = caso.Executar(10);
+        var resultado = caso.Executar(100);
 
         Assert.False(resultado.Sucesso);
         Assert.Contains("Já existe uma comanda aberta com esse número.", resultado.Erros);
     }
 
     [Fact]
-    public void Executar_SemConfiguracao_AceitaAte500ERecusaAcima()
+    public void Executar_SemConfiguracao_AceitaAte599ERecusaAcima()
     {
         var caso = new AbrirComanda(new FakeComandaRepository(), new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository()));
 
         var resultado = caso.Executar(9999);
 
         Assert.False(resultado.Sucesso);
-        Assert.True(caso.Executar(500).Sucesso);
-        Assert.False(caso.Executar(501).Sucesso);
+        Assert.True(caso.Executar(599).Sucesso);
+        Assert.False(caso.Executar(600).Sucesso);
     }
 
     [Fact]
@@ -84,10 +82,10 @@ public class AbrirComandaTests
         configuracoes.Definir("comandas.quantidade_maxima", "30", DateTime.UtcNow);
         var caso = new AbrirComanda(new FakeComandaRepository(), new FakeClock(), new ObterConfiguracao(configuracoes));
 
-        var resultado = caso.Executar(31);
+        var resultado = caso.Executar(130);
 
         Assert.False(resultado.Sucesso);
-        Assert.Contains("O número da comanda deve ser no máximo 30.", resultado.Erros);
+        Assert.Contains("O número da comanda deve ser no máximo 129.", resultado.Erros);
     }
 
     [Fact]
@@ -97,7 +95,7 @@ public class AbrirComandaTests
         configuracoes.Definir("comandas.quantidade_maxima", "30", DateTime.UtcNow);
         var caso = new AbrirComanda(new FakeComandaRepository(), new FakeClock(), new ObterConfiguracao(configuracoes));
 
-        var resultado = caso.Executar(30);
+        var resultado = caso.Executar(129);
 
         Assert.True(resultado.Sucesso);
     }

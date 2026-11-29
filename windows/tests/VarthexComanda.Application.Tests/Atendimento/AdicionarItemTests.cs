@@ -36,7 +36,7 @@ public class AdicionarItemTests
     private static (FakeComandaRepository comandas, FakeProdutoRepository produtos, int comandaId, int produtoAtivoId, int produtoInativoId) Preparar()
     {
         var comandas = new FakeComandaRepository();
-        var comanda = new AbrirComanda(comandas, new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository())).Executar(10).Valor!;
+        var comanda = new AbrirComanda(comandas, new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository())).Executar(100).Valor!;
 
         var categorias = new FakeCategoriaRepository();
         var categoria = new CadastrarCategoria(categorias, new FakeClock()).Executar("Bebidas").Valor!;
