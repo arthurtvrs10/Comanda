@@ -28,8 +28,10 @@ public class AtendimentoViewModelTecladoTests
         var comandas = new FakeComandaRepository();
         var confirmador = new FakeConfirmador { ProximaResposta = true };
 
+        var configuracao = new FakeConfiguracaoRepository();
+        configuracao.Definir(NumeracaoComandasService.ChaveAtiva, "false", relogio.UtcNow);
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(configuracao)),
             new AdicionarItem(comandas, produtos, relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -39,7 +41,7 @@ public class AtendimentoViewModelTecladoTests
             new PesquisarProdutos(produtos),
             confirmador,
             new FakeEncerramentoDialog(comandas, relogio),
-            new ObterConfiguracao(new FakeConfiguracaoRepository()),
+            new ObterConfiguracao(configuracao),
             relogio);
 
         return (viewModel, confirmador);
