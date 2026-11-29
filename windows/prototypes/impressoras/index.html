@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressoras · VComanda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f2;color:#172520;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{padding:14px clamp(16px,5vw,48px);border-bottom:1px solid #d6ded9;background:white;font-weight:700}
+main{width:min(100% - 32px,580px);margin:clamp(24px,8vh,84px) auto}
+h1{font-size:30px;line-height:1.2;margin:0 0 22px;letter-spacing:-.02em}
+form{background:white;border:1px solid #ccd7d0;border-radius:12px;padding:clamp(16px,5vw,32px)}
+.campo + .campo{margin-top:24px}
+label{display:block;font-weight:650;margin-bottom:2px}
+p{margin:0 0 8px;color:#465951}
+select,button{font:inherit;border-radius:6px;min-height:44px}
+select{width:100%;border:1px solid #84968c;background:#fff;color:inherit;padding:8px 12px}
+:focus-visible{outline:3px solid #24774c;outline-offset:3px}
+footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #d6ded9;margin-top:28px;padding-top:20px}
+button{background:#166534;color:white;border:0;padding:8px 20px;font-weight:650;cursor:pointer;margin-left:auto}
+button:hover{background:#124f2a}
+output{color:#166534;font-weight:600}
+small{display:block;margin-top:12px;color:#465951}
+</style>
+<header>VComanda</header>
+<main>
+<h1>Impressoras</h1>
+<form>
+  <div class="campo">
+    <label for="caixa">Impressora do caixa</label>
+    <p id="uso-caixa">Comprovantes e contas</p>
+    <select id="caixa" aria-describedby="uso-caixa" required>
+      <option value="" selected disabled>Selecione uma impressora</option>
+      <option value="usb">Térmica USB</option>
+      <option value="rede">Impressora de rede da cozinha</option>
+      <option value="off">Não imprimir no caixa</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label for="cozinha">Impressora da cozinha</label>
+    <p id="uso-cozinha">Pedidos de preparo</p>
+    <select id="cozinha" aria-describedby="uso-cozinha">
+      <option value="off">Não imprimir na cozinha</option>
+      <option value="caixa" disabled>Usar impressora do caixa</option>
+      <option value="rede">Impressora de rede da cozinha</option>
+      <option value="usb">Térmica USB</option>
+    </select>
+  </div>
+  <footer>
+    <output role="status" aria-live="polite"></output>
+    <button type="submit">Salvar</button>
+  </footer>
+</form>
+<small>Protótipo com impressoras de exemplo.</small>
+</main>
+<script>
+const form = document.querySelector('form');
+const caixa = document.querySelector('#caixa');
+const cozinha = document.querySelector('#cozinha');
+const status = document.querySelector('output');
+const usarCaixa = cozinha.querySelector('[value="caixa"]');
+function sincronizarDestinos() {
+  usarCaixa.disabled = !caixa.value || caixa.value === 'off';
+  if (usarCaixa.disabled && cozinha.value === 'caixa') cozinha.value = 'off';
+}
+try {
+  const salvo = JSON.parse(localStorage.getItem('vcomanda-prototipo-impressoras'));
+  if (salvo) {
+    caixa.value = salvo.caixa;
+    cozinha.value = salvo.cozinha;
+  }
+} catch {}
+sincronizarDestinos();
+form.addEventListener('change', () => {
+  sincronizarDestinos();
+  status.textContent = '';
+});
+form.addEventListener('submit', evento => {
+  evento.preventDefault();
+  try {
+    localStorage.setItem('vcomanda-prototipo-impressoras', JSON.stringify({
+      caixa: caixa.value,
+      cozinha: cozinha.value
+    }));
+    status.textContent = 'Configuração salva.';
+  } catch {
+    status.textContent = 'Configuração aplicada nesta prévia.';
+  }
+});
+</script>
+</html>
