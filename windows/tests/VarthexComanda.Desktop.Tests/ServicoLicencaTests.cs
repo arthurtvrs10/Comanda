@@ -60,7 +60,7 @@ public class ServicoLicencaTests : IDisposable
             CarregamentoDeXamlTests.GarantirApp();
             var janela = new JanelaLicenca(Servico, "Ativação de teste");
             var painel = (StackPanel)((ScrollViewer)janela.Content).Content;
-            var entrada = painel.Children.OfType<TextBox>().Single(t => !t.IsReadOnly);
+            var entrada = painel.Children.OfType<TextBox>().Single(t => t.AcceptsReturn && !t.IsReadOnly);
             var botao = painel.Children.OfType<Button>().Single(b => (string)b.Content == "Ativar sistema");
             janela.Loaded += (_, _) =>
             {
