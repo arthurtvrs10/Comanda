@@ -113,17 +113,12 @@ public partial class AtendimentoView
     {
         var menu = MenuPedido(botao);
         var pode = ViewModel.PodeAlterarPedido;
-        Acao(menu, "Trocar para…", () => new EditarDadosComandaView(ViewModel, "mover") { Owner = _janelaComanda ?? Window.GetWindow(this) }.ShowDialog(), pode);
+        Acao(menu, "Transferir para outro pedido", () => new EditarDadosComandaView(ViewModel, "mover") { Owner = _janelaComanda ?? Window.GetWindow(this) }.ShowDialog(), pode);
         Acao(menu, "Visualizar conta resumida", () => Imprimir(SaidaPedido.Conta));
-        Acao(menu, "Transferir / copiar itens para outro pedido", TransferirCopiarItens, pode && ViewModel.Itens.Count > 0);
         var novos = ViewModel.Itens.Sum(i => i.UnidadeVenda == VarthexComanda.Domain.UnidadeVenda.Unidade ? Math.Max(0, i.Quantidade - i.QuantidadeFicha) : i.Quantidade > i.QuantidadeFicha ? 1 : 0);
         Acao(menu, $"Imprimir fichas de consumação ({novos} nova(s))", () => Imprimir(SaidaPedido.Fichas), novos > 0);
         Acao(menu, "Enviar para WhatsApp", CompartilharPedido, ViewModel.Itens.Count > 0);
         Acao(menu, "Recalcular pedido", () => ViewModel.RecalcularPedido());
-        menu.Items.Add(new Separator());
-        var dados = Acao(menu, "Dados do pedido", () => { });
-        Acao(dados, "Alterar quantidade de pessoas", () => new EditarDadosComandaView(ViewModel, "pessoas") { Owner = _janelaComanda ?? Window.GetWindow(this) }.ShowDialog());
-        Acao(dados, "Origem do cliente", () => OrigemCliente_Click(botao, new RoutedEventArgs()));
         menu.Items.Add(new Separator());
         Acao(menu, "Excluir pedido…", () => ViewModel.CancelarComandaAtualCommand.Execute(null));
         menu.Items.Add(new Separator());

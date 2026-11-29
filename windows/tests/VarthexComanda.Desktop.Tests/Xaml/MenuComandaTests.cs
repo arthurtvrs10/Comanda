@@ -36,7 +36,7 @@ public class MenuComandaTests
             var view = new AtendimentoView(vm);
             var botao = (Button)view.FindName("BotaoMaisOpcoes");
             var mais = view.CriarMenuMaisOpcoes(botao);
-            Assert.Contains(mais.Items.OfType<MenuItem>(), i => i.Header.ToString()!.StartsWith("Transferir / copiar"));
+            Assert.Contains(mais.Items.OfType<MenuItem>(), i => i.Header.ToString()!.Equals("Transferir para outro pedido"));
             Assert.Contains(mais.Items.OfType<MenuItem>(), i => i.Header.ToString()!.StartsWith("Imprimir fichas"));
             Assert.Contains(mais.Items.OfType<MenuItem>(), i => i.Header.Equals("Enviar para WhatsApp"));
             var imprimir = view.CriarMenuImprimir(botao);
@@ -48,7 +48,7 @@ public class MenuComandaTests
             Assert.False(Assert.Single(imprimir.Items.OfType<MenuItem>(), i => i.Header.ToString()!.StartsWith("Não há itens novos")).IsEnabled);
             vm.ComandaAtual!.Bloqueada = true;
             mais = view.CriarMenuMaisOpcoes(botao);
-            Assert.False(Assert.Single(mais.Items.OfType<MenuItem>(), i => i.Header.ToString()!.StartsWith("Transferir / copiar")).IsEnabled);
+            Assert.False(Assert.Single(mais.Items.OfType<MenuItem>(), i => i.Header.ToString()!.Equals("Transferir para outro pedido")).IsEnabled);
         });
     }
 
