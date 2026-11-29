@@ -176,7 +176,7 @@ public class AtendimentoViewModelTests
         var encerramentoDialog = new FakeEncerramentoDialog(comandas, relogio);
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, produtos, relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -186,7 +186,7 @@ public class AtendimentoViewModelTests
             new PesquisarProdutos(produtos),
             confirmador,
             encerramentoDialog,
-            new ObterConfiguracao(new FakeConfiguracaoRepository()),
+            new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada()),
             relogio);
 
         return (viewModel, produtos, confirmador, encerramentoDialog);
@@ -373,7 +373,7 @@ public class AtendimentoViewModelTests
         var encerramentoDialog = new FakeEncerramentoDialog(comandas, relogio);
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, new FakeProdutoRepository(), relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -383,7 +383,7 @@ public class AtendimentoViewModelTests
             new PesquisarProdutos(new FakeProdutoRepository()),
             confirmador,
             encerramentoDialog,
-            new ObterConfiguracao(new FakeConfiguracaoRepository()),
+            new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada()),
             relogio);
 
         viewModel.NovoNumero = "10";
@@ -406,11 +406,11 @@ public class AtendimentoViewModelTests
         var comandas = new FakeComandaRepository();
         var confirmador = new FakeConfirmador { ProximaResposta = true };
         var encerramentoDialog = new FakeEncerramentoDialog(comandas, relogio);
-        var configuracoes = new FakeConfiguracaoRepository();
+        var configuracoes = FakeConfiguracaoRepository.ComFaixaLegada();
         configuracoes.Definir("comandas.quantidade_maxima", "5", DateTime.UtcNow);
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, new FakeProdutoRepository(), relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -467,7 +467,7 @@ public class AtendimentoViewModelTests
         var encerramentoDialog = new FakeEncerramentoDialog(comandas, relogio);
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, produtos, relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -477,7 +477,7 @@ public class AtendimentoViewModelTests
             new PesquisarProdutos(produtos),
             confirmador,
             encerramentoDialog,
-            new ObterConfiguracao(new FakeConfiguracaoRepository()),
+            new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada()),
             relogio);
 
         viewModel.NovoNumero = "7";
@@ -508,11 +508,11 @@ public class AtendimentoViewModelTests
         var comandas = new FakeComandaRepository();
         var confirmador = new FakeConfirmador { ProximaResposta = true };
         var encerramentoDialog = new FakeEncerramentoDialog(comandas, relogio);
-        var configuracoes = new FakeConfiguracaoRepository();
+        var configuracoes = FakeConfiguracaoRepository.ComFaixaLegada();
         configuracoes.Definir("comandas.quantidade_maxima", "5", DateTime.UtcNow);
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, new FakeProdutoRepository(), relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -561,7 +561,7 @@ public class AtendimentoViewModelTests
         var encerramentoDialog = new FakeEncerramentoDialog(comandas, relogio);
 
         var viewModel = new AtendimentoViewModel(
-            new AbrirComanda(comandas, relogio, new ObterConfiguracao(new FakeConfiguracaoRepository())),
+            new AbrirComanda(comandas, relogio, new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada())),
             new AdicionarItem(comandas, new FakeProdutoRepository(), relogio),
             new AlterarQuantidade(comandas, relogio),
             new RemoverItem(comandas, relogio),
@@ -571,7 +571,7 @@ public class AtendimentoViewModelTests
             new PesquisarProdutos(new FakeProdutoRepository()),
             confirmador,
             encerramentoDialog,
-            new ObterConfiguracao(new FakeConfiguracaoRepository()),
+            new ObterConfiguracao(FakeConfiguracaoRepository.ComFaixaLegada()),
             relogio);
 
         viewModel.NovoNumero = "7";

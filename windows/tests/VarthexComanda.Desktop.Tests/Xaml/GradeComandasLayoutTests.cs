@@ -117,6 +117,7 @@ public class GradeComandasLayoutTests
                 var interna=Assert.IsType<JanelaInterna>(area.JanelaAtiva);
                 var raiz=(FrameworkElement)janela.Content;
                 raiz.Measure(new Size(1280,780));raiz.Arrange(new Rect(0,0,1280,780));raiz.UpdateLayout();
+                if(interna.Maximizada)interna.AlternarMaximizar();
                 AreaTrabalhoInternaTests.Redimensionar(interna,"inferior direita",-10000,-10000);Atualizar(raiz);
                 var externa=AlinhamentoInterfaceTests.Filhos(interna).OfType<ScrollViewer>().Single(s=>s.Name=="ViewportJanelaInterna");
                 var grade=(ScrollViewer)view.FindName("RolagemComandas");
