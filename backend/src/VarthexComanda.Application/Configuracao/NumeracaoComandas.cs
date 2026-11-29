@@ -27,7 +27,7 @@ public sealed class NumeracaoComandasService(IConfiguracaoRepository repositorio
         var ativa=repositorio.ObterValor(ChaveAtiva)??repositorio.ObterValor(NumeracaoPedidosService.ChaveAtiva);
         var inicio=NumeracaoPedidosService.LerNumero(repositorio.ObterValor(ChaveInicio)??repositorio.ObterValor(NumeracaoPedidosService.ChaveInicio),100);
         if(inicio<1)throw new InvalidOperationException("Informe um número inicial de comanda maior que zero.");
-        return new() { Ativa=ativa=="true",Inicio=(int)inicio,UsarComoSenhaAtendimento=(repositorio.ObterValor(ChaveSenha)??repositorio.ObterValor(NumeracaoPedidosService.ChaveSenhaAtendimento))=="true" };
+        return new() { Ativa=ativa is null or "true",Inicio=(int)inicio,UsarComoSenhaAtendimento=(repositorio.ObterValor(ChaveSenha)??repositorio.ObterValor(NumeracaoPedidosService.ChaveSenhaAtendimento))=="true" };
     }
     public int? Quantidade => int.TryParse(repositorio.ObterValor("comandas.quantidade_maxima"),out var n)?Math.Min(n,LimiteQuantidade):null;
     public void Salvar(ConfiguracaoNumeracaoComandas configuracao,DateTime agora) => Salvar(configuracao,agora,Quantidade);

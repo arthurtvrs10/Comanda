@@ -14,7 +14,7 @@ public class CancelarComandaTests
     {
         var repositorio = new FakeComandaRepository();
         var abrir = new AbrirComanda(repositorio, new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository()));
-        var comanda = abrir.Executar(10).Valor!;
+        var comanda = abrir.Executar(100).Valor!;
         var caso = new CancelarComanda(repositorio, new FakeClock());
 
         var resultado = caso.Executar(comanda.Id);
@@ -24,7 +24,7 @@ public class CancelarComandaTests
         Assert.NotNull(resultado.Valor.FechadaEm);
         Assert.Empty(repositorio.ListarAbertas());
 
-        var reabertura = abrir.Executar(10);
+        var reabertura = abrir.Executar(100);
         Assert.True(reabertura.Sucesso);
     }
 

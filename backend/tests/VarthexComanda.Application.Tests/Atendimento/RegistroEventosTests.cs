@@ -12,7 +12,7 @@ public class RegistroEventosTests
         var abrir = new VarthexComanda.Application.Atendimento.AbrirComanda(repo,
             new VarthexComanda.Application.Tests.Catalogo.FakeClock(),
             new VarthexComanda.Application.Configuracao.ObterConfiguracao(new VarthexComanda.Application.Tests.Configuracao.FakeConfiguracaoRepository()), registro);
-        Assert.True(abrir.Executar(1).Sucesso); Assert.False(abrir.Executar(1).Sucesso);
+        Assert.True(abrir.Executar(100).Sucesso); Assert.False(abrir.Executar(100).Sucesso);
         Assert.Equal(new[] { EstadoEvento.Recusado, EstadoEvento.Concluido }, registro.Consultar().Select(e => e.Estado));
         Assert.All(registro.Consultar(), e => { Assert.Equal(OrigemEvento.Atendimento, e.Origem); Assert.Equal(AcaoEvento.AbrirComanda, e.Acao); });
         Assert.Single(repo.ListarAbertas());

@@ -14,7 +14,7 @@ public class AlterarQuantidadeTests
     public void Executar_QuantidadeValida_RecalculaSubtotalETotal()
     {
         var comandas = new FakeComandaRepository();
-        var comanda = new AbrirComanda(comandas, new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository())).Executar(10).Valor!;
+        var comanda = new AbrirComanda(comandas, new FakeClock(), new ObterConfiguracao(new FakeConfiguracaoRepository())).Executar(100).Valor!;
         var categorias = new FakeCategoriaRepository();
         var categoria = new CadastrarCategoria(categorias, new FakeClock()).Executar("Bebidas").Valor!;
         var produtos = new FakeProdutoRepository();

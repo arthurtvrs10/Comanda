@@ -10,6 +10,7 @@ public class SalvarConfiguracaoTests
     public void ReducaoNaoPodeOcultarComandaAbertaNemGravarParcialmente()
     {
         var repo = new FakeConfiguracaoRepository();
+        repo.Definir(NumeracaoComandasService.ChaveAtiva, "false", DateTime.UtcNow);
         var comandas = new Atendimento.FakeComandaRepository();
         comandas.AbrirComanda(12, DateTime.UtcNow);
         var salvar = new SalvarConfiguracao(repo, new FakeClock(), comandas);
