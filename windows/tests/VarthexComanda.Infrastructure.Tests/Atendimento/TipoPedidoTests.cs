@@ -22,11 +22,11 @@ public class TipoPedidoTests
         salvo=repo.BuscarComItens(c.Id)!.Comanda;Assert.Equal("Ana",salvo.NomeCliente);Assert.Equal("Bruno",salvo.Responsavel);
         repo.DefinirBloqueio(c.Id,true);Assert.Throws<InvalidOperationException>(()=>repo.DefinirDadosPedido(c.Id,null,null,tipo,null));
     }
-    [Fact] public void ModeloDaReleaseNaoTemMigracoesPendentesNemComplementos()
+    [Fact] public void ModeloDeDesenvolvimentoTemMigracoesAplicadasESemPendencias()
     {
         using var banco=new BancoDeHomologacao();using var db=banco.Fabrica.CreateDbContext();
         Assert.False(db.Database.HasPendingModelChanges());
-        Assert.DoesNotContain(db.Database.GetMigrations(),m=>m.Contains("Complementos"));
+        Assert.Empty(db.Database.GetPendingMigrations());
     }
     [Fact] public void MesaAtualizaTipoPadraoSemTrocarTiposExplicitos()
     {
