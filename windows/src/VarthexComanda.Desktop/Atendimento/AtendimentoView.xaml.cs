@@ -96,54 +96,13 @@ public partial class AtendimentoView : UserControl
         }
     }
 
-    private void OpcoesGrade_Click(object sender, RoutedEventArgs e)
+    private void AtualizarGrade_Click(object sender, RoutedEventArgs e)
     {
-        var menu = new ContextMenu { PlacementTarget = (Button)sender, Placement = PlacementMode.Custom, MinWidth = 240, Padding = new Thickness(4) };
-        menu.CustomPopupPlacementCallback = (tamanhoMenu, tamanhoBotao, deslocamento) =>
-        {
-            var botao = (Button)sender;
-            var janela = Window.GetWindow(botao);
-            if (janela is null)
-                return new[] { new CustomPopupPlacement(new Point(tamanhoBotao.Width - tamanhoMenu.Width, tamanhoBotao.Height), PopupPrimaryAxis.Vertical) };
-            var posicao = botao.TranslatePoint(new Point(0,0), janela);
-            var x = Math.Max(-posicao.X, Math.Min(tamanhoBotao.Width - tamanhoMenu.Width, janela.ActualWidth - posicao.X - tamanhoMenu.Width));
-            var y = posicao.Y + tamanhoBotao.Height + tamanhoMenu.Height <= janela.ActualHeight
-                ? tamanhoBotao.Height : -tamanhoMenu.Height;
-            return new[] { new CustomPopupPlacement(new Point(x,y), PopupPrimaryAxis.None) };
-        };
-        MenuItem Opcao(string nome, string desenho)
-        {
-            var icone = new System.Windows.Shapes.Path
-            {
-                Data = System.Windows.Media.Geometry.Parse(desenho), Width = 21, Height = 21,
-                Stretch = System.Windows.Media.Stretch.Uniform, StrokeThickness = 1.8,
-                StrokeStartLineCap = System.Windows.Media.PenLineCap.Round,
-                StrokeEndLineCap = System.Windows.Media.PenLineCap.Round,
-                StrokeLineJoin = System.Windows.Media.PenLineJoin.Round,
-                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
-            };
-            icone.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "Ink");
-            var quadro = new Grid { Width = 28, Height = 28, Margin = new Thickness(0,0,12,0) };
-            quadro.Children.Add(icone);
-            var cabecalho = new StackPanel { Orientation = Orientation.Horizontal };
-            cabecalho.Children.Add(quadro);
-            cabecalho.Children.Add(new TextBlock { Text = nome, VerticalAlignment = VerticalAlignment.Center });
-            var opcao = new MenuItem { Header = cabecalho, FontSize = 16, MinHeight = 48, Padding = new Thickness(6,8,14,8) };
-            System.Windows.Automation.AutomationProperties.SetName(opcao, nome);
-            return opcao;
-        }
-        var atualizar = Opcao("Atualizar", "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5");
-        atualizar.Click += (_, _) =>
-        {
-            try { ViewModel.AtualizarComandasAbertas(); }
-            catch { JanelaAviso.Mostrar("Comandas", "Não foi possível atualizar. Tente novamente.", TipoAviso.Erro); }
-        };
-        menu.Items.Add(atualizar);
-        var juntar = Opcao("Juntar pedidos", "M8 6l4-4 4 4 M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22 M20 22l-5-5");
-        juntar.Click += (_, _) => JuntarPedidos();
-        menu.Items.Add(juntar);
-        menu.IsOpen = true;
+        try { ViewModel.AtualizarComandasAbertas(); }
+        catch { JanelaAviso.Mostrar("Comandas", "Não foi possível atualizar. Tente novamente.", TipoAviso.Erro); }
     }
+
+    private void JuntarComandas_Click(object sender, RoutedEventArgs e) => JuntarPedidos();
 
     private void JuntarPedidos()
     {
