@@ -25,7 +25,7 @@
         </Style>
     </UserControl.Resources>
     <Grid Background="{DynamicResource BackgroundF3F5F2}">
-        <Grid x:Name="Catalogo" Margin="10">
+        <Grid x:Name="Catalogo" Margin="{StaticResource RecuoTelaLista}">
             <Grid.Resources>
                 <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Height" Value="38"/><Setter Property="MinHeight" Value="38"/><Setter Property="MinWidth" Value="102"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="12,5"/></Style>
                 <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="MinHeight" Value="28"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="5,3"/></Style>
@@ -35,7 +35,7 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                         <Button Click="OpcoesProdutos_Click" Margin="0,0,8,0" AutomationProperties.Name="Opções de produtos"><StackPanel Orientation="Horizontal"><Path Data="M4,12 A2,2 0 1 1 0,12 A2,2 0 1 1 4,12 M14,12 A2,2 0 1 1 10,12 A2,2 0 1 1 14,12 M24,12 A2,2 0 1 1 20,12 A2,2 0 1 1 24,12" Stroke="{DynamicResource RibbonSubtitle}" StrokeThickness="1.2" Width="23" Height="7" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock Text="Opções" VerticalAlignment="Center"/><Path Data="M0,0 L3,3 L6,0 Z" Fill="{DynamicResource RibbonSubtitle}" Width="6" Height="3" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
                                         <Button Click="EditarSelecionado_Click" Margin="0,0,8,0" AutomationProperties.Name="Editar produto"><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Path Data="M3,19 L1,25 L7,23 L24,6 L20,2 Z M17,5 L21,9 M3,19 L7,23" Stroke="{DynamicResource RibbonSubtitle}" StrokeThickness="1.4" Width="23" Height="23" Stretch="Uniform" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock Text="Editar" VerticalAlignment="Center"/></StackPanel></Button>
-                                        <Button x:Name="BotaoNovoProduto" Style="{StaticResource BotaoAdicionarProdutos}" ToolTip="Adicionar produto (F2)" Click="NovoProduto_Click" AutomationProperties.Name="Novo produto">
+                                        <Button x:Name="BotaoNovoProduto" Height="36" VerticalAlignment="Center" Style="{StaticResource BotaoAdicionarProdutos}" ToolTip="Adicionar produto (F2)" Click="NovoProduto_Click" AutomationProperties.Name="Novo produto">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Path Data="M12 3V21 M3 12H21" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                                 <TextBlock x:Name="RotuloNovoProduto" Text="Novo produto" VerticalAlignment="Center"/>
