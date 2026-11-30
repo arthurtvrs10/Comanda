@@ -1,6 +1,6 @@
 <UserControl x:Class="VarthexComanda.Desktop.Catalogo.ProdutosView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:numero="clr-namespace:VarthexComanda.Desktop"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:VarthexComanda.Desktop.Catalogo"
@@ -116,17 +116,45 @@
             <Grid>
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <StackPanel Margin="0,0,0,12">
-                    <Border BorderBrush="{DynamicResource Accent}" BorderThickness="0,0,0,2" HorizontalAlignment="Left" Padding="10,4,10,7" Margin="0,0,0,10"><TextBlock Text="Principal" Foreground="{DynamicResource Ink}"/></Border>
                     <DockPanel LastChildFill="True">
                         <CheckBox x:Name="CampoProdutoAtivo" Content="Ativo" IsChecked="{Binding ProdutoAtivo}" DockPanel.Dock="Right"/>
                         <TextBlock Text="{Binding ProdutoSelecionado.Id, StringFormat='Código do sistema: {0}', TargetNullValue='Código do sistema: gerado ao salvar', FallbackValue='Código do sistema: gerado ao salvar'}" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
                     </DockPanel>
                 </StackPanel>
-                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <Grid>
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,18,0">
-                            <Border Height="200" BorderBrush="{DynamicResource Line}" BorderThickness="1" Background="{DynamicResource BackgroundEDEDEA}">
+                <TabControl x:Name="AbasProduto" Grid.Row="1" AutomationProperties.Name="Seções do produto"
+                            Background="{DynamicResource Canvas}" BorderThickness="0">
+                    <TabControl.Resources>
+                        <Style TargetType="TabItem">
+                            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TabItem">
+                                        <Border x:Name="FundoAba" Background="Transparent" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,2" Padding="16,9">
+                                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="FundoAba" Property="Background" Value="{DynamicResource AjudaHover}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="FundoAba" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                            </Trigger>
+                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="FundoAba" Property="Background" Value="{DynamicResource AjudaHover}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TabControl.Resources>
+                    <TabItem Header="Principal">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="10,10,10,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,14,0">
+                                    <Border Height="126" BorderBrush="{DynamicResource Line}" BorderThickness="1" Background="{DynamicResource BackgroundEDEDEA}">
                                 <Grid ClipToBounds="True">
                                     <Grid>
                                         <Grid.Style><Style TargetType="Grid"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding FotoArquivoAtual}" Value="{x:Null}"/><Condition Binding="{Binding FotoPendenteCaminho}" Value="{x:Null}"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger></Style.Triggers></Style></Grid.Style>
@@ -136,26 +164,26 @@
                                     <Image Source="{Binding FotoPendenteCaminho, Converter={StaticResource CaminhoImagem}}" Stretch="Uniform"/>
                                 </Grid>
                             </Border>
-                            <Button Content="Selecionar imagem…" Click="EscolherFoto_Click" Margin="0,6,0,6"/>
-                            <Button Content="Remover foto" Command="{Binding RemoverFotoCommand}" Margin="0,0,0,10"/>
-                            <TextBlock Text="Sugestão: 600 × 600 pixels.&#10;JPG, PNG ou BMP · até 10 MB." FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource Text6B6B67}"/>
-
-                        </StackPanel>
-                        <StackPanel Grid.Column="1">
-                            <Label Content="Nome" Target="{Binding ElementName=CampoNomeProduto}" Padding="0,0,0,4"/>
+                            <Button Content="Selecionar foto…" Click="EscolherFoto_Click" ToolTip="JPG, PNG ou BMP · até 10 MB" Margin="0,6,0,6"/>
+                            <Button Content="Remover foto" Command="{Binding RemoverFotoCommand}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding FotoArquivoAtual}" Value="{x:Null}"/>
+                                                    <Condition Binding="{Binding FotoPendenteCaminho}" Value="{x:Null}"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                                </StackPanel>
+                            <StackPanel Grid.Column="1">
+                        <Label Content="Nome" Target="{Binding ElementName=CampoNomeProduto}" Padding="0,0,0,4"/>
                             <TextBox x:Name="CampoNomeProduto" Text="{Binding NomeProduto, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" AutomationProperties.Name="Nome do produto"/>
-                            <StackPanel x:Name="GrupoEstoqueComplemento" Visibility="Collapsed" Margin="0,0,0,10">
-                                <CheckBox Content="Controlar estoque deste complemento" IsChecked="{Binding ControlarEstoqueComplemento}" Margin="0,0,0,6"/>
-                                <Label Content="Quantidade disponível (unidades)" Target="{Binding ElementName=CampoEstoqueComplemento}" Padding="0,0,0,4"/>
-                                <TextBox x:Name="CampoEstoqueComplemento" Text="{Binding QuantidadeEstoqueComplemento,UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding ControlarEstoqueComplemento}" MaxLength="12" AutomationProperties.Name="Quantidade disponível em estoque"/>
-                                <TextBlock Text="Cada escolha consome 1 unidade por unidade do produto. Cancelamentos antes do preparo devolvem o estoque; itens já em preparo não são devolvidos automaticamente." TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,6,0,0"/>
-                                <TextBlock Text="Limites deste complemento por unidade do produto" FontWeight="SemiBold" Margin="0,12,0,6"/>
-                                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                                    <StackPanel Margin="0,0,6,0"><Label Content="Mínimo obrigatório" Target="{Binding ElementName=CampoMinimoComplemento}" Padding="0,0,0,4"/><TextBox x:Name="CampoMinimoComplemento" Text="{Binding MinimoComplemento,UpdateSourceTrigger=PropertyChanged}" MaxLength="10"/></StackPanel>
-                                    <StackPanel Grid.Column="1" Margin="6,0,0,0"><Label Content="Máximo permitido" Target="{Binding ElementName=CampoMaximoComplemento}" Padding="0,0,0,4"/><TextBox x:Name="CampoMaximoComplemento" Text="{Binding MaximoComplemento,UpdateSourceTrigger=PropertyChanged}" MaxLength="10" ToolTip="Deixe vazio para limitar pelo estoque disponível."/></StackPanel>
-                                </Grid>
-                                <TextBlock Text="Mínimo padrão: 0 (opcional). Máximo vazio: usa o estoque disponível. Estas regras valem para todos os produtos que permitem este complemento." TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,6,0,0"/>
-                            </StackPanel>
                             <Grid x:Name="GrupoCategoriaEMedida" Margin="0,0,0,10">
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="280"/></Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,12,0">
@@ -171,12 +199,48 @@
                                 <StackPanel Grid.Column="1"><TextBlock x:Name="RotuloMedidaProduto" Text="Vender este item como" Margin="0,0,0,4"/><WrapPanel><RadioButton Content="Unidade (UN)" GroupName="MedidaVenda" IsChecked="{Binding VendaUnidade}" Margin="0,0,10,0"/><RadioButton x:Name="CampoVendaQuilo" Content="Quilo (KG)" IsEnabled="{Binding PermiteMedidaVariavel}" GroupName="MedidaVenda" IsChecked="{Binding VendaQuilo}" Margin="0,0,10,0"/><RadioButton x:Name="CampoVendaLitro" Content="Litro (L)" IsEnabled="{Binding PermiteMedidaVariavel}" GroupName="MedidaVenda" IsChecked="{Binding VendaLitro}"/></WrapPanel></StackPanel>
                             </Grid>
                             <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,6,0"><Label Content="Preço de custo (R$)" Target="{Binding ElementName=CampoCustoProduto}" Padding="0,0,0,4"/><TextBox x:Name="CampoCustoProduto" Text="{Binding CustoProdutoReais, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Preço de custo"/></StackPanel>
-                                <StackPanel Grid.Column="1" Margin="6,0,0,0"><Label Content="{Binding RotuloPreco}" Target="{Binding ElementName=CampoPrecoProduto}" Padding="0,0,0,4"/><TextBox x:Name="CampoPrecoProduto" Text="{Binding PrecoProdutoReais, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Preço de venda"/></StackPanel>
+                                <StackPanel Margin="0,0,6,0"><Label Content="Preço de custo (R$)" Target="{Binding ElementName=CampoCustoProduto}" Padding="0,0,0,4"/><TextBox x:Name="CampoCustoProduto" Text="{Binding CustoProdutoReais, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding TemFichaTecnica}" AutomationProperties.Name="Preço de custo"/></StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0"><Label Content="{Binding RotuloPreco}" Target="{Binding ElementName=CampoPrecoProduto}" Padding="0,0,0,4"/><TextBox numero:CampoNumerico.Exemplo="Ex.: 29,90" numero:CampoNumerico.Decimal="True" x:Name="CampoPrecoProduto" Text="{Binding PrecoProdutoReais, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Preço de venda"/></StackPanel>
                             </Grid>
-                            <Label Content="Descrição" Target="{Binding ElementName=CampoDescricaoProduto}" Padding="0,0,0,4"/>
-                            <TextBox x:Name="CampoDescricaoProduto" Text="{Binding DescricaoProduto, UpdateSourceTrigger=PropertyChanged}" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" Height="76" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10" AutomationProperties.Name="Descrição do produto"/>
-                            <StackPanel x:Name="GrupoComplementosProduto" Margin="0,0,0,10">
+                        <Button x:Name="BotaoFichaTecnica" Content="Calcular custo…" Click="FichaTecnica_Click" IsEnabled="{Binding VendaUnidade}" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding ResumoFichaTecnica}" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TemFichaTecnica}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                            <StackPanel x:Name="GrupoEstoqueComplemento" Visibility="Collapsed" Margin="0,14,0,10">
+                                <TextBlock Text="Estoque e limites" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <CheckBox Content="Controlar estoque deste complemento" IsChecked="{Binding ControlarEstoqueComplemento}" Margin="0,0,0,6"/>
+                                <Label Content="Quantidade disponível (unidades)" Target="{Binding ElementName=CampoEstoqueComplemento}" Padding="0,0,0,4"/>
+                                <TextBox numero:CampoNumerico.Exemplo="Ex.: 0" x:Name="CampoEstoqueComplemento" Text="{Binding QuantidadeEstoqueComplemento,UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding ControlarEstoqueComplemento}" MaxLength="12" AutomationProperties.Name="Quantidade disponível em estoque"/>
+                                <TextBlock Text="Limites por unidade do produto" FontWeight="SemiBold" Margin="0,12,0,6"/>
+                                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,6,0"><Label Content="Mínimo (0 = opcional)" Target="{Binding ElementName=CampoMinimoComplemento}" Padding="0,0,0,4"/><TextBox numero:CampoNumerico.Exemplo="Ex.: 0" x:Name="CampoMinimoComplemento" Text="{Binding MinimoComplemento,UpdateSourceTrigger=PropertyChanged}" MaxLength="10"/></StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="6,0,0,0"><Label Content="Máximo (vazio = automático)" Target="{Binding ElementName=CampoMaximoComplemento}" Padding="0,0,0,4"/><TextBox numero:CampoNumerico.Exemplo="Ex.: 3" x:Name="CampoMaximoComplemento" Text="{Binding MaximoComplemento,UpdateSourceTrigger=PropertyChanged}" MaxLength="10" ToolTip="Deixe vazio para limitar pelo estoque disponível."/></StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                        </Grid>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem Header="Detalhes">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="10,10,10,12">
+                                <Label Content="Descrição" Target="{Binding ElementName=CampoDescricaoProduto}" Padding="0,0,0,4"/>
+                                <TextBox x:Name="CampoDescricaoProduto" Text="{Binding DescricaoProduto, UpdateSourceTrigger=PropertyChanged}" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" Height="76" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10" AutomationProperties.Name="Descrição do produto"/>
+                                <Label Content="Código personalizado (opcional)" Target="{Binding ElementName=CampoCodigoProduto}" Padding="0,0,0,4"/>
+                                <TextBox x:Name="CampoCodigoProduto" Text="{Binding CodigoPersonalizadoProduto,UpdateSourceTrigger=PropertyChanged}" MaxLength="40" AutomationProperties.Name="Código personalizado do produto"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem x:Name="AbaComplementosProduto" Header="Complementos">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="GrupoComplementosProduto" Margin="10,10,10,0">
                                 <DockPanel LastChildFill="True">
                                     <Button x:Name="BotaoConfigurarComplementos" Content="Configurar complementos…" Click="ConfigurarComplementos_Click" DockPanel.Dock="Right" Margin="12,0,0,0"/>
                                     <StackPanel VerticalAlignment="Center"><TextBlock Text="Complementos permitidos" FontWeight="SemiBold"/><TextBlock Text="{Binding ResumoComplementos}" Foreground="{DynamicResource TextMuted}" FontSize="11" Margin="0,3,0,0"/></StackPanel>
@@ -189,21 +253,14 @@
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </StackPanel>
-                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,6,0"><Label Content="Código do alimento (automático)" Padding="0,0,0,4"/><TextBox x:Name="CampoCodigoAlimento" Text="{Binding CodigoAlimento,Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Código automático do alimento" ToolTip="Gerado em sequência ao salvar o cadastro."/></StackPanel>
-                                <StackPanel Grid.Column="1" Margin="6,0,0,0"><Label Content="Código personalizado (opcional)" Target="{Binding ElementName=CampoCodigoProduto}" Padding="0,0,0,4"/><TextBox x:Name="CampoCodigoProduto" Text="{Binding CodigoPersonalizadoProduto, UpdateSourceTrigger=PropertyChanged}" MaxLength="40" AutomationProperties.Name="Código personalizado do produto"/></StackPanel>
-                            </Grid>
-                            <TextBlock Text="Disponibilidade" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                            <TextBlock x:Name="TextoDisponibilidade" Text="Os produtos ativos ficam disponíveis no catálogo e no lançamento de comandas. Os locais de preparo são definidos em Configurações do sistema → Locais / cozinhas." TextWrapping="Wrap" Foreground="{DynamicResource Text6B6B67}"/>
-                        </StackPanel>
-                    </Grid>
-                </ScrollViewer>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
                 <TextBlock Grid.Row="2" Text="{Binding Mensagem}" Foreground="{DynamicResource TextB23B32}" TextWrapping="Wrap" Margin="0,8,0,0"/>
                 <DockPanel Grid.Row="3" Margin="0,12,0,0" LastChildFill="False">
                     <Button Content="Voltar" Click="Cancelar_Click" DockPanel.Dock="Left" Margin="0,0,8,0"/>
                     <Button x:Name="BotaoCadastrar" Click="Gravar_Click" Style="{StaticResource BotaoGravarPadrao}" DockPanel.Dock="Right" Content="Salvar" MinWidth="100" Command="{Binding SalvarCommand}" Visibility="{Binding ProdutoSelecionado, Converter={StaticResource VisivelSeNovo}}"/>
                     <Button x:Name="BotaoSalvar" Click="Gravar_Click" Style="{StaticResource BotaoGravarPadrao}" DockPanel.Dock="Right" Content="Salvar" MinWidth="100" Command="{Binding SalvarCommand}" Visibility="{Binding ProdutoSelecionado, Converter={StaticResource VisivelSeEdicao}}"/>
-                    <Button Content="Desativar" Click="Gravar_Click" DockPanel.Dock="Left" Command="{Binding DesativarCommand}" Foreground="{DynamicResource TextB23B32}" Visibility="{Binding ProdutoSelecionado, Converter={StaticResource VisivelSeEdicao}}"/>
                 </DockPanel>
             </Grid>
         </Border>

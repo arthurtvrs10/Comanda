@@ -33,6 +33,8 @@ public class ProdutoConfiguration : IEntityTypeConfiguration<Produto>
         builder.Property(p => p.UnidadeVenda).HasColumnName("unidade_venda").HasConversion<int>().HasDefaultValue(UnidadeVenda.Unidade);
         builder.Property(p=>p.ComplementosJson).HasColumnName("complementos_json").HasDefaultValue("[]");
         builder.Ignore(p=>p.GruposComplementos);
+        builder.Ignore(p=>p.FichaTecnica);
+        builder.Property(p=>p.FichaTecnicaJson).HasColumnName("ficha_tecnica_json");
         builder.Ignore(p => p.Medida);
         builder.Property(p => p.Ativo).HasColumnName("ativo").HasConversion<int>().IsRequired();
         builder.Property(p => p.CriadoEm).HasColumnName("criado_em").IsRequired();

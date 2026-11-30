@@ -1,4 +1,5 @@
 using VarthexComanda.Application.Abstractions;
+using VarthexComanda.Application.Estoque;
 using VarthexComanda.Domain;
 
 namespace VarthexComanda.Application.Catalogo;
@@ -34,6 +35,7 @@ public class CadastrarProduto
         }
 
         if(complemento && (detalhes?.UnidadeVenda is not (null or UnidadeVenda.Unidade) || detalhes?.Complementos?.Count>0))return Resultado<Produto>.Falha("Complementos usam a medida UN e não podem conter outros complementos.");
+        if(complemento && detalhes is { AlterarFichaTecnica:true, FichaTecnica:not null })return Resultado<Produto>.Falha("O complemento não pode ter ficha técnica.");
         if(detalhes?.Validar() is string erro)return Resultado<Produto>.Falha(erro);
         if(!string.IsNullOrWhiteSpace(detalhes?.CodigoPersonalizado)&&_produtos.CodigoEmUso(detalhes.CodigoPersonalizado.Trim()))return Resultado<Produto>.Falha("Já existe um produto com este código personalizado.");
         var agora = _relogio.UtcNow;
@@ -51,5 +53,6 @@ public class CadastrarProduto
         detalhes?.Aplicar(produto);
         try { return Resultado<Produto>.Ok(_produtos.Salvar(produto)); }
         catch(CodigoProdutoDuplicadoException ex){return Resultado<Produto>.Falha(ex.Message);}
+        catch(FichaTecnicaInvalidaException ex){return Resultado<Produto>.Falha(ex.Message);}
     }
 }

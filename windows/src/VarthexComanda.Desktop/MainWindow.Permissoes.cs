@@ -21,7 +21,7 @@ public partial class MainWindow
     }
 
     private string? PermissaoDaTela(UIElement view) => view == _atendimentoView || view == _balcaoView ? "atendimento" :
-        view == _produtosView || view == _complementosView ? "produtos" : view == _historicoView ? "historico-vendas" :
+        view == _produtosView || view == _complementosView || view == _estoqueView ? "produtos" : view == _historicoView ? "historico-vendas" :
         view == _historicoPedidosView ? "historico-pedidos" : view == _backupView ? "backup" :
         view == _configuracaoView ? "configuracoes" : view == _registrosView ? "logs" : view == _cozinhaView ? "cozinha" : null;
 

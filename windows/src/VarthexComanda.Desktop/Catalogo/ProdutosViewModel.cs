@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Serilog;
 using VarthexComanda.Application.Catalogo;
+using VarthexComanda.Application.Estoque;
 using VarthexComanda.Domain;
 
 namespace VarthexComanda.Desktop.Catalogo;
@@ -36,6 +37,31 @@ public partial class ProdutosViewModel : ObservableObject
         return resultado.Sucesso?null:string.Join(" ",resultado.Erros);
     }
     public Func<bool>? Autorizar { get; set; }
+    public IEstoqueInsumos? EstoqueInsumos { get; }
+    public bool TemEstoqueInsumos => !CatalogoComplementos && EstoqueInsumos is not null;
+    public FichaTecnicaProduto? FichaTecnica { get; private set; }
+    public bool TemFichaTecnica => FichaTecnica is not null;
+    public string ResumoFichaTecnica => FichaTecnica is { } ficha
+        ? $"Ficha técnica: {ficha.Ingredientes.Count} ingrediente(s) · {ficha.Porcoes} porção(ões)"
+        : "";
+    private bool _alterarFichaTecnica;
+
+    public void AplicarFichaTecnica(FichaTecnicaProduto? ficha, decimal? custoReais)
+    {
+        if (CatalogoComplementos || Autorizar?.Invoke() == false) return;
+        DefinirFichaTecnica(ficha, true);
+        if (custoReais is decimal custo) CustoProdutoReais = custo.ToString("0.00", CulturaMoeda);
+    }
+
+    private void DefinirFichaTecnica(FichaTecnicaProduto? ficha, bool alterar = false)
+    {
+        FichaTecnica = ficha;
+        _alterarFichaTecnica = alterar;
+        OnPropertyChanged(nameof(FichaTecnica));
+        OnPropertyChanged(nameof(TemFichaTecnica));
+        OnPropertyChanged(nameof(ResumoFichaTecnica));
+        OnPropertyChanged(nameof(PermiteMedidaVariavel));
+    }
     private static readonly CultureInfo CulturaMoeda = CultureInfo.GetCultureInfo("pt-BR");
 
     private readonly ListarCategoriasAtivas _listarCategoriasAtivas;
@@ -59,7 +85,8 @@ public partial class ProdutosViewModel : ObservableObject
         DesativarProduto desativarProduto,
         DefinirFotoProduto definirFotoProduto,
         RemoverFotoProduto removerFotoProduto,
-        ILogger? logger = null)
+        ILogger? logger = null,
+        Func<Func<bool>, IEstoqueInsumos>? criarEstoque = null)
     {
         _listarCategoriasAtivas = listarCategoriasAtivas;
         _cadastrarCategoria = cadastrarCategoria;
@@ -70,6 +97,7 @@ public partial class ProdutosViewModel : ObservableObject
         _definirFotoProduto = definirFotoProduto;
         _removerFotoProduto = removerFotoProduto;
         _logger = logger;
+        EstoqueInsumos = criarEstoque?.Invoke(() => !CatalogoComplementos && Autorizar?.Invoke() == true);
 
         Categorias = new ObservableCollection<Categoria>();
         Produtos = new ObservableCollection<Produto>();
@@ -137,7 +165,7 @@ public partial class ProdutosViewModel : ObservableObject
     private bool produtoAtivo = true;
     [ObservableProperty] private UnidadeVenda unidadeProduto;
     public IReadOnlyList<UnidadeVenda> UnidadesVenda { get; } = Enum.GetValues<UnidadeVenda>();
-    public bool PermiteMedidaVariavel => !CatalogoComplementos;
+    public bool PermiteMedidaVariavel => !CatalogoComplementos && !TemFichaTecnica;
     public bool VendaUnidade { get => UnidadeProduto == UnidadeVenda.Unidade; set { if(value) UnidadeProduto=UnidadeVenda.Unidade; } }
     public bool VendaQuilo { get => UnidadeProduto == UnidadeVenda.Quilo; set { if(value) UnidadeProduto=UnidadeVenda.Quilo; } }
     public bool VendaLitro { get => UnidadeProduto == UnidadeVenda.Litro; set { if(value) UnidadeProduto=UnidadeVenda.Litro; } }
@@ -157,6 +185,7 @@ public partial class ProdutosViewModel : ObservableObject
 
     partial void OnProdutoSelecionadoChanged(Produto? value)
     {
+        DefinirFichaTecnica(value?.FichaTecnica);
         OnPropertyChanged(nameof(CodigoAlimento));
         if (value is null)
         {
@@ -216,6 +245,7 @@ public partial class ProdutosViewModel : ObservableObject
         FotoArquivoAtual = null;
         NovaCategoriaNome = string.Empty;
         ProdutoSelecionado = null;
+        DefinirFichaTecnica(null);
         GruposComplementosProduto = [];
         NomeProduto = string.Empty;
         CategoriaProduto = null;
@@ -257,7 +287,8 @@ public partial class ProdutosViewModel : ObservableObject
             { if(!int.TryParse(MaximoComplemento,NumberStyles.None,CultureInfo.InvariantCulture,out var limite)){Mensagem="Informe um máximo inteiro, maior ou igual a zero, ou deixe vazio para usar o estoque.";return;}maximo=limite; }
         }
         var detalhes=new DetalhesProduto(custoCentavos,DescricaoProduto,CodigoPersonalizadoProduto,UnidadeProduto,GruposComplementosProduto,
-            CatalogoComplementos?ControlarEstoqueComplemento:null,CatalogoComplementos?estoque:null,CatalogoComplementos?ProdutoSelecionado?.VersaoEstoque:null,minimo,maximo);
+            CatalogoComplementos?ControlarEstoqueComplemento:null,CatalogoComplementos?estoque:null,CatalogoComplementos?ProdutoSelecionado?.VersaoEstoque:null,minimo,maximo,
+            FichaTecnica: FichaTecnica, AlterarFichaTecnica: _alterarFichaTecnica);
 
         try
         {

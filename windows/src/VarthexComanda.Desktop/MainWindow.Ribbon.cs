@@ -28,9 +28,10 @@ public partial class MainWindow
             new("Principal", "Vendas", "Histórico de pedidos", IconeVarthex.Historico, () => !_bloqueado && !_cozinhaAtiva && !_restauracao && _historicoPedidosView is not null, IrParaHistoricoPedidos),
             new("Principal", "Vendas", "Histórico de vendas", IconeVarthex.Historico, () => !_bloqueado && !_cozinhaAtiva && !_restauracao, IrParaHistorico),
             new("Principal", "Atendimento", "Painel de senhas", IconeVarthex.Painel, PodeChamarSenha, AbrirPainelSenhas),
+            new("Estoque", "Insumos", "Estoque de insumos", IconeVarthex.Produtos, PodeGerir, IrParaEstoque),
             new("Cozinha (KDS)", "Cozinha", "Cozinha", IconeVarthex.Cozinha, () => !_bloqueado && !_restauracao, () => { _cozinhaView.Atualizar(); MostrarConteudo(_cozinhaView); }),
             new("Configurações", "Configurações", "Configurações do sistema", IconeVarthex.Configuracoes, PodeGerir, IrParaConfiguracoes),
-            new("Configurações", "Configurações", "Numeração de pedidos", IconeVarthex.Numeracao, PodeGerir, AbrirNumeracaoPedidos),
+            new("Configurações", "Configurações", "Numeração das comandas", IconeVarthex.Numeracao, PodeGerir, AbrirNumeracaoPedidos),
             new("Configurações", "Configurações", "Impressoras", IconeVarthex.Impressoras, PodeGerir, AbrirImpressoras),
             new("Configurações", "Configurações", "Colaboradores", IconeVarthex.Colaboradores, PodeGerir, AbrirColaboradores),
             new("Configurações", "Configurações", "Backup e restauração", IconeVarthex.Backup, () => PodeGerir() || (!_bloqueado && _restauracao && _acesso.Autenticado), IrParaBackup),
@@ -44,7 +45,7 @@ public partial class MainWindow
             new("Ajuda", "Verificações", "Diagnóstico de serviços", IconeVarthex.Diagnostico, PodeGerir, AbrirDiagnostico, false)
 
         };
-        foreach (var nome in new[] { "Principal", "Cozinha (KDS)", "Configurações", "Ajuda" })
+        foreach (var nome in new[] { "Principal", "Estoque", "Cozinha (KDS)", "Configurações", "Ajuda" })
         {
             var botao = new Button { Content = nome, Tag = nome, Padding = new Thickness(16,7,16,7), MinHeight = 36, FontSize = 12, Style = (Style)FindResource("AbaNavegacao"), Foreground=Brushes.White };
             botao.ContentTemplate = (DataTemplate)FindResource("RotuloCategoriaRibbon");
@@ -121,12 +122,12 @@ public partial class MainWindow
         }
         var permissao = destino.Nome switch
         {
-            "Mesas / comandas" or "Balcão" => "atendimento", "Produtos" or "Complementos" => "produtos",
+            "Mesas / comandas" or "Balcão" => "atendimento", "Produtos" or "Complementos" or "Estoque de insumos" => "produtos",
             "Histórico de pedidos" => "historico-pedidos", "Histórico de vendas" => "historico-vendas",
             "Painel de senhas" => "painel", "Cozinha" => "cozinha", "Colaboradores" => "colaboradores",
             "Backup e restauração" => "backup", "Servidor / acesso pelo celular" => "servidor",
             "Logs e fila de eventos" or "Diagnóstico de serviços" => "logs", "Minha assinatura" => "assinatura",
-            "Configurações do sistema" or "Numeração de pedidos" or "Impressoras" => "configuracoes", _ => null
+            "Configurações do sistema" or "Numeração das comandas" or "Impressoras" => "configuracoes", _ => null
         };
         if (permissao is not null && !PermiteColaborador(permissao))
         {
@@ -144,7 +145,7 @@ public partial class MainWindow
             EscolherArea("garcom");
             return false;
         }
-        if (destino.Nome is "Produtos" or "Complementos" || destino.Categoria == "Configurações")
+        if (destino.Nome is "Produtos" or "Complementos" or "Estoque de insumos" || destino.Categoria == "Configurações")
         {
             if (new JanelaAcessoGestor(_acesso) { Owner=this }.ShowDialog()!=true) return false;
             _bloqueado=false;

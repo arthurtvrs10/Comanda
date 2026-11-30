@@ -23,6 +23,12 @@ public class Produto
     public bool EhComplemento { get; set; }
     public Guid? OrigemComplementoId { get; set; }
     public string ComplementosJson { get; set; } = "[]";
+    public string? FichaTecnicaJson { get; set; }
+    public FichaTecnicaProduto? FichaTecnica
+    {
+        get => FichaTecnicaJson is null ? null : System.Text.Json.JsonSerializer.Deserialize<FichaTecnicaProduto>(FichaTecnicaJson);
+        set => FichaTecnicaJson = value is null ? null : System.Text.Json.JsonSerializer.Serialize(value);
+    }
     public List<GrupoComplementos> GruposComplementos { get => ComplementosProduto.Ler(ComplementosJson); set => ComplementosJson = ComplementosProduto.Gravar(value); }
     public string Medida => UnidadeVenda.Simbolo();
 }

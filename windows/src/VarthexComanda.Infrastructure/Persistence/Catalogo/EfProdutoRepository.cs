@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using VarthexComanda.Application.Catalogo;
+using VarthexComanda.Application.Estoque;
 using VarthexComanda.Domain;
+using VarthexComanda.Infrastructure.Persistence.Estoque;
 
 namespace VarthexComanda.Infrastructure.Persistence.Catalogo;
 
@@ -100,6 +102,22 @@ public class EfProdutoRepository : IProdutoRepository
     public Produto Salvar(Produto produto)
     {
         using var contexto = _fabricaContexto.CreateDbContext();
+        using var transacao = produto.FichaTecnicaJson is null ? null : contexto.Database.BeginTransaction();
+        if (produto.FichaTecnica is FichaTecnicaProduto ficha)
+        {
+            if (produto.EhComplemento || produto.UnidadeVenda != UnidadeVenda.Unidade)
+                throw new FichaTecnicaInvalidaException("A ficha técnica só pode ser usada em produtos vendidos por unidade. Remova a ficha antes de trocar a unidade de venda.");
+
+            var anterior = produto.Id == 0 ? null : contexto.Produtos.AsNoTracking().Where(p => p.Id == produto.Id)
+                .Select(p => new { p.FichaTecnicaJson, p.CustoCentavos }).SingleOrDefault();
+            if (anterior is null || !string.Equals(produto.FichaTecnicaJson, anterior.FichaTecnicaJson, StringComparison.Ordinal) ||
+                produto.CustoCentavos != anterior.CustoCentavos)
+            {
+                var estimativa = EfEstoqueInsumos.CalcularCustoPorPorcao(contexto, ficha);
+                if (!estimativa.Sucesso) throw new FichaTecnicaInvalidaException(string.Join(" ", estimativa.Erros));
+                produto.CustoCentavos = (long)decimal.Round(estimativa.Valor!.Centavos, 0, MidpointRounding.AwayFromZero);
+            }
+        }
         if(produto.EhComplemento)produto.CategoriaId=null;
         var originalVersao=produto.VersaoEstoque;
         if(produto.EhComplemento && produto.Id!=0)produto.VersaoEstoque=checked(originalVersao+1);
@@ -112,7 +130,7 @@ public class EfProdutoRepository : IProdutoRepository
             contexto.Produtos.Update(produto);
             contexto.Entry(produto).Property(p=>p.VersaoEstoque).OriginalValue=originalVersao;
         }
-        try { contexto.SaveChanges(); }
+        try { contexto.SaveChanges(); transacao?.Commit(); }
         catch(DbUpdateConcurrencyException ex) { throw new InvalidOperationException("O estoque foi atualizado por outro pedido. Recarregue o cadastro e tente novamente.",ex); }
         catch(DbUpdateException ex) when(ex.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteExtendedErrorCode:2067 }&&!string.IsNullOrEmpty(produto.CodigoPersonalizado))
         { throw new CodigoProdutoDuplicadoException(); }

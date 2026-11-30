@@ -11,6 +11,7 @@ using VarthexComanda.Application.Atendimento;
 using VarthexComanda.Application.Backup;
 using VarthexComanda.Application.Catalogo;
 using VarthexComanda.Application.Configuracao;
+using VarthexComanda.Application.Estoque;
 using VarthexComanda.Desktop.Atendimento;
 using VarthexComanda.Desktop.Backup;
 using VarthexComanda.Desktop.Catalogo;
@@ -22,6 +23,7 @@ using VarthexComanda.Infrastructure.Logging;
 using VarthexComanda.Infrastructure.Persistence;
 using VarthexComanda.Infrastructure.Persistence.Atendimento;
 using VarthexComanda.Infrastructure.Persistence.Catalogo;
+using VarthexComanda.Infrastructure.Persistence.Estoque;
 using VarthexComanda.Infrastructure.Storage;
 using VarthexComanda.Infrastructure.Time;
 
@@ -212,6 +214,8 @@ public partial class App : System.Windows.Application
         services.AddTransient<ConfiguracaoView>();
         services.AddTransient<AtendimentoViewModel>();
         services.AddTransient<AtendimentoView>();
+        services.AddSingleton<Func<Func<bool>, IEstoqueInsumos>>(sp => autorizar =>
+            new EfEstoqueInsumos(sp.GetRequiredService<IDbContextFactory<VarthexComandaDbContext>>(), sp.GetRequiredService<IClock>(), autorizar));
         services.AddTransient<ProdutosViewModel>();
         services.AddTransient<ProdutosView>();
         services.AddTransient<VarthexComanda.Desktop.Configuracao.PrimeiraConfiguracao.PrimeiraConfiguracaoService>();

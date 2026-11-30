@@ -19,7 +19,8 @@ public partial class ProdutosView : UserControl
         if(viewModel.CatalogoComplementos)
         {
             viewModel.PesquisarCommand.Execute(null);
-            GrupoComplementosProduto.Visibility=Visibility.Collapsed;
+            AbaComplementosProduto.Visibility = Visibility.Collapsed;
+            BotaoFichaTecnica.Visibility = Visibility.Collapsed;
             GrupoCategoriaEMedida.Visibility=Visibility.Collapsed;GrupoEstoqueComplemento.Visibility=Visibility.Visible;
             foreach(var coluna in TabelaProdutos.Columns.Where(c=>Equals(c.Header,"Categoria")||Equals(c.Header,"Medida")).ToArray())TabelaProdutos.Columns.Remove(coluna);
             TabelaProdutos.Columns.Insert(2,new DataGridTextColumn { Header="Estoque disponível",Binding=new Binding("EstoqueDescricao"),SortMemberPath="QuantidadeEstoque",Width=150,ElementStyle=(Style)FindResource("NumeroTabela") });
@@ -31,7 +32,6 @@ public partial class ProdutosView : UserControl
             System.Windows.Automation.AutomationProperties.SetName(CampoNomeProduto,"Nome do complemento");
             System.Windows.Automation.AutomationProperties.SetName(SeletorCategoriaProduto,"Categoria do complemento");
             System.Windows.Automation.AutomationProperties.SetName(CampoPrecoProduto,"Preço adicional do complemento");
-            TextoDisponibilidade.Text="Cadastre os complementos e o estoque aqui. Para definir onde podem ser escolhidos, abra Produtos, edite o produto e clique em Configurar complementos.";
             foreach(var coluna in TabelaProdutos.Columns)
                 if(Equals(coluna.Header,"Preço venda"))coluna.Header="Preço adicional";
                 else if(Equals(coluna.Header,"Status venda"))coluna.Header="Status";
@@ -64,6 +64,19 @@ public partial class ProdutosView : UserControl
     }
 
     public void AbrirNovoProduto() => NovoProduto_Click(this, new RoutedEventArgs());
+
+    private void FichaTecnica_Click(object sender, RoutedEventArgs e)
+    {
+        var vm = (ProdutosViewModel)DataContext;
+        if (vm.CatalogoComplementos || !vm.VendaUnidade || vm.Autorizar?.Invoke() == false) return;
+        var janela = new JanelaFichaTecnica(vm.NomeProduto, vm.PrecoProdutoReais, vm.EstoqueInsumos, vm.FichaTecnica)
+        { Owner = _dialogo ?? Window.GetWindow(this) };
+        if (janela.ShowDialog() != true) return;
+        if (vm.TemEstoqueInsumos && vm.Autorizar?.Invoke() == true)
+            vm.AplicarFichaTecnica(janela.FichaAplicada, janela.CustoAplicado);
+        else if (!vm.TemEstoqueInsumos && janela.CustoAplicado is decimal custo)
+            vm.CustoProdutoReais = custo.ToString("0.00", CultureInfo.GetCultureInfo("pt-BR"));
+    }
 
     private void EditarProduto_Click(object sender, RoutedEventArgs e)
     {
@@ -123,7 +136,10 @@ public partial class ProdutosView : UserControl
     private void AbrirModal()
     {
         EncerrarNovaCategoria();
+        AbasProduto.SelectedIndex = 0;
         var vm = (ProdutosViewModel)DataContext;
+        BotaoCadastrar.IsDefault = !vm.TemProdutoSelecionado;
+        BotaoSalvar.IsDefault = vm.TemProdutoSelecionado;
         vm.AdiarFotoAteSalvar = true;
         var formulario = (Border)ModalProduto.Children[0];
         ModalProduto.Children.Remove(formulario);
@@ -135,7 +151,7 @@ public partial class ProdutosView : UserControl
         {
             Title = vm.CatalogoComplementos ? (vm.TemProdutoSelecionado ? "Editar complemento" : "Novo complemento") : (vm.TemProdutoSelecionado ? "Editar produto" : "Novo produto"),
             Owner = Window.GetWindow(this), WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Width = Math.Min(820,SystemParameters.WorkArea.Width), Height = Math.Min(700, SystemParameters.WorkArea.Height - 30),
+            Width = Math.Min(820,SystemParameters.WorkArea.Width), Height = Math.Min(560, SystemParameters.WorkArea.Height - 30),
             MinWidth = 760, MinHeight = 520, ResizeMode = ResizeMode.CanResize,
             ShowInTaskbar = false, Content = formulario, DataContext = vm,
             Background = TemaInterface.Pincel("#FFFFFF")

@@ -11,6 +11,45 @@
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border x:Name="Borda" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Accent}" BorderThickness="0" Padding="{TemplateBinding Padding}"><Grid><ContentPresenter VerticalAlignment="Stretch" HorizontalAlignment="Stretch" SnapsToDevicePixels="True"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Borda" Property="BorderThickness" Value="1"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{DynamicResource Selection}"/><Setter Property="Foreground" Value="{DynamicResource SelectionInk}"/></Trigger></Style.Triggers>
 </Style>
+    <Style x:Key="CabecalhoTabelaEstoque" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource AjudaSoft}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            <Path x:Name="Seta" Grid.Column="1" Visibility="Collapsed" Margin="8,0,0,0"
+                                  Width="9" Height="6" Stretch="Uniform" VerticalAlignment="Center"
+                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"/>
+                        </Grid>
+                        <Thumb x:Name="PART_LeftHeaderGripper" Width="7" HorizontalAlignment="Left">
+                            <Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"/></ControlTemplate></Thumb.Template>
+                        </Thumb>
+                        <Thumb x:Name="PART_RightHeaderGripper" Width="7" HorizontalAlignment="Right">
+                            <Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"/></ControlTemplate></Thumb.Template>
+                        </Thumb>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="SortDirection" Value="Ascending">
+                            <Setter TargetName="Seta" Property="Data" Value="M0,5 L4,1 L8,5"/>
+                            <Setter TargetName="Seta" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Descending">
+                            <Setter TargetName="Seta" Property="Data" Value="M0,1 L4,5 L8,1"/>
+                            <Setter TargetName="Seta" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 <SolidColorBrush x:Key="Text1F5FBF" Color="#1F5FBF"/>
 <SolidColorBrush x:Key="Text20372C" Color="#20372C"/>
 <SolidColorBrush x:Key="Text23252A" Color="#23252A"/>
@@ -274,6 +313,17 @@
             <Setter Property="MinWidth" Value="46" />
             <Setter Property="FontSize" Value="15" />
             <Setter Property="Padding" Value="16,8" />
+        </Style>
+        <Style x:Key="BotaoAdicionarProdutos" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinHeight" Value="36"/><Setter Property="MinWidth" Value="0"/><Setter Property="Padding" Value="10,6"/><Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="#15803D"/>
+            <Setter Property="BorderBrush" Value="#15803D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#166534"/></Trigger>
+                <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#14532D"/></Trigger>
+            </Style.Triggers>
         </Style>
     <Style x:Key="BotaoPrimario" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{DynamicResource ActionPrimary}"/>

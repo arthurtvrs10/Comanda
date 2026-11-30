@@ -1,4 +1,5 @@
 using VarthexComanda.Application.Abstractions;
+using VarthexComanda.Application.Estoque;
 using VarthexComanda.Domain;
 
 namespace VarthexComanda.Application.Catalogo;
@@ -42,6 +43,9 @@ public class AlterarProduto
         if(produto.EhComplemento && (detalhes?.UnidadeVenda is not (null or UnidadeVenda.Unidade) || detalhes?.Complementos?.Count>0))return Resultado<Produto>.Falha("Complementos usam a medida UN e não podem conter outros complementos.");
         if(produto.EhComplemento && detalhes?.VersaoEstoqueEsperada is long versao && versao!=produto.VersaoEstoque)return Resultado<Produto>.Falha("O estoque deste complemento mudou. Atualize o cadastro antes de salvar.");
         if(detalhes?.Validar() is string erro)return Resultado<Produto>.Falha(erro);
+        var ficha = detalhes?.AlterarFichaTecnica == true ? detalhes.FichaTecnica : produto.FichaTecnica;
+        if (ficha is not null && (produto.EhComplemento || (detalhes?.UnidadeVenda ?? produto.UnidadeVenda) != UnidadeVenda.Unidade))
+            return Resultado<Produto>.Falha("A ficha técnica só pode ser usada em produtos vendidos por unidade. Remova a ficha antes de trocar a unidade de venda.");
         if(!string.IsNullOrWhiteSpace(detalhes?.CodigoPersonalizado)&&_produtos.CodigoEmUso(detalhes.CodigoPersonalizado.Trim(),id))return Resultado<Produto>.Falha("Já existe um produto com este código personalizado.");
         detalhes?.Aplicar(produto);
         produto.Nome = nomeNormalizado;
@@ -51,5 +55,6 @@ public class AlterarProduto
         produto.AtualizadoEm = _relogio.UtcNow;
         try { return Resultado<Produto>.Ok(_produtos.Salvar(produto)); }
         catch(CodigoProdutoDuplicadoException ex){return Resultado<Produto>.Falha(ex.Message);}
+        catch(FichaTecnicaInvalidaException ex){return Resultado<Produto>.Falha(ex.Message);}
     }
 }

@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     private readonly BalcaoView _balcaoView;
     private readonly ProdutosView _produtosView;
     private ProdutosView? _complementosView;
+    private EstoqueInsumosView? _estoqueView;
     private readonly HistoricoView _historicoView;
     private readonly HistoricoPedidosView? _historicoPedidosView;
     private readonly BackupView _backupView;
@@ -225,7 +226,7 @@ public partial class MainWindow : Window
     private JanelaInterna ObterJanela(UIElement view)
     {
         if(_janelasInternas.TryGetValue(view,out var existente))return existente;
-        var titulo=view==_atendimentoView?"Mesas / comandas":view==_balcaoView?"Balcão":view==_produtosView?"Produtos":view==_complementosView?"Complementos":view==_historicoView?"Histórico de vendas":view==_historicoPedidosView?"Histórico de pedidos":view==_registrosView?"Logs e fila de eventos":view==_cozinhaView?"Cozinha (KDS)":view==_backupView?"Backup e restauração":"Configurações";
+        var titulo=view==_atendimentoView?"Mesas / comandas":view==_balcaoView?"Balcão":view==_produtosView?"Produtos":view==_complementosView?"Complementos":view==_estoqueView?"Estoque de insumos":view==_historicoView?"Histórico de vendas":view==_historicoPedidosView?"Histórico de pedidos":view==_registrosView?"Logs e fila de eventos":view==_cozinhaView?"Cozinha (KDS)":view==_backupView?"Backup e restauração":"Configurações";
         var janela=new JanelaInterna(titulo,view,(view==_historicoPedidosView||view==_cozinhaView)?0:view==_atendimentoView?760:720,(view==_historicoPedidosView||view==_cozinhaView)?0:view==_atendimentoView||view==_registrosView?540:360);
         if(view==_atendimentoView)
         {
@@ -250,6 +251,19 @@ public partial class MainWindow : Window
     {
         if(_bloqueado||!PodeGerir()||!PermiteColaborador("produtos"))return;
         MostrarConteudo(_produtosView);
+    }
+
+    private void IrParaEstoque()
+    {
+        if (!PodeGerir() || !PermiteColaborador("produtos")) return;
+        if (((ProdutosViewModel)_produtosView.DataContext).EstoqueInsumos is not { } estoque) return;
+        if (_estoqueView is null)
+        {
+            _estoqueView = new EstoqueInsumosView(estoque);
+            ProtegerTela(_estoqueView, "produtos");
+        }
+        MostrarConteudo(_estoqueView);
+        _estoqueView.Atualizar();
     }
 
     private void IrParaComplementos()
@@ -525,7 +539,7 @@ public partial class MainWindow : Window
         var janela=ObterJanela(view);
         ConteudoPrincipal.Abrir(janela);
         if(ReferenceEquals(view,_cozinhaView) || ReferenceEquals(view,_atendimentoView) || ReferenceEquals(view,_balcaoView)
-            || ReferenceEquals(view,_produtosView) || ReferenceEquals(view,_historicoView) || ReferenceEquals(view,_historicoPedidosView) || ReferenceEquals(view,_complementosView))
+            || ReferenceEquals(view,_produtosView) || ReferenceEquals(view,_historicoView) || ReferenceEquals(view,_historicoPedidosView) || ReferenceEquals(view,_complementosView) || ReferenceEquals(view,_estoqueView))
         {
             WindowState=WindowState.Maximized;
             if(!janela.Maximizada)janela.AlternarMaximizar();
