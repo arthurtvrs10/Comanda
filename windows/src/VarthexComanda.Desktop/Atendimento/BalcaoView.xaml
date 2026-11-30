@@ -7,12 +7,27 @@
  </UserControl.Resources>
  <UserControl.InputBindings><KeyBinding Key="F2" Command="{Binding NovoPedidoCommand}"/></UserControl.InputBindings>
  <Grid Margin="16"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <WrapPanel Margin="0,0,0,14" VerticalAlignment="Center">
-   <StackPanel Margin="0,0,24,8"><TextBlock Text="Balcão" FontSize="22" FontWeight="SemiBold"/><TextBlock Text="Pedidos sem mesa" Foreground="{DynamicResource TextMuted}" Margin="0,4,0,0"/></StackPanel>
-   <Button Content="+ Novo pedido" Command="{Binding NovoPedidoCommand}" MinHeight="46" Margin="0,0,8,8" Padding="16,8" ToolTip="Abrir um novo pedido no balcão (F2)"/>
-   <Button Content="Atualizar" Command="{Binding AtualizarCommand}" MinHeight="46" Margin="0,0,16,8"/>
-   <StackPanel Margin="0,0,0,8"><Label Content="Pesquisar pedido ou cliente" Target="{Binding ElementName=BuscaPedido}" Padding="0,0,0,4"/><TextBox x:Name="BuscaPedido" Width="230" MinHeight="32" Text="{Binding Busca, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Pesquisar pedidos do balcão"/></StackPanel>
-  </WrapPanel>
+  <Grid Margin="0,0,0,4">
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <WrapPanel>
+    <Grid Width="230" Height="36" Margin="0,0,8,8">
+    <TextBox x:Name="BuscaPedido" MinHeight="36" FontSize="13" Padding="34,0,8,0"
+             Text="{Binding Busca, UpdateSourceTrigger=PropertyChanged}"
+             ToolTip="Pesquisar pedido ou cliente" AutomationProperties.Name="Pesquisar pedidos do balcão"/>
+    <Path Data="M14,8 A6,6 0 1 1 2,8 A6,6 0 1 1 14,8 M13,13 L19,19"
+          Stroke="{DynamicResource RibbonSubtitle}" StrokeThickness="1.5" Width="16" Height="16"
+          Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False"/>
+   </Grid>
+   <Button Content="Atualizar" Command="{Binding AtualizarCommand}" Height="36" MinHeight="36" FontSize="13" Padding="10,6" Margin="0,0,8,8"/>
+   </WrapPanel>
+   <Button Command="{Binding NovoPedidoCommand}" Style="{StaticResource BotaoAdicionarProdutos}" Height="36"
+           Grid.Column="1" Margin="8,0,0,8" VerticalAlignment="Top" ToolTip="Abrir um novo pedido no balcão (F2)" AutomationProperties.Name="Novo pedido">
+    <StackPanel Orientation="Horizontal">
+     <Path Data="M12 3V21 M3 12H21" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+     <TextBlock Text="Novo pedido" VerticalAlignment="Center"/>
+    </StackPanel>
+   </Button>
+  </Grid>
   <TextBlock Grid.Row="1" Text="{Binding Mensagem}" TextWrapping="Wrap" Margin="0,0,0,8" AutomationProperties.LiveSetting="Polite"/>
   <Grid Grid.Row="2">
    <DataGrid x:Name="TabelaPedidos" ItemsSource="{Binding Pedidos}" SelectedItem="{Binding Selecionado}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" SelectionUnit="FullRow" RowHeight="34" HeadersVisibility="Column" RowHeaderWidth="0" GridLinesVisibility="Horizontal"
@@ -25,10 +40,10 @@
      <DataGridTextColumn Header="Abertura" Binding="{Binding AbertaEm, Converter={StaticResource Horario}}" Width="90" MinWidth="80" ElementStyle="{StaticResource NumeroTabela}"/>
      <DataGridTemplateColumn Header="Situação" Width="120" MinWidth="110"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="Em aberto"/><Style.Triggers><DataTrigger Binding="{Binding Bloqueada}" Value="True"><Setter Property="Text" Value="Em fechamento"/><Setter Property="Foreground" Value="{DynamicResource PrioridadeNumeroMediana}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
      <DataGridTextColumn Header="Total" Binding="{Binding TotalCentavos, Converter={StaticResource Moeda}}" Width="100" MinWidth="85" ElementStyle="{StaticResource NumeroTabela}"/>
-     <DataGridTemplateColumn Header="Abrir" Width="75" CanUserSort="False"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="Abrir" MinHeight="28" Padding="8,2" Command="{Binding DataContext.AbrirPedidoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" AutomationProperties.Name="{Binding Numero, StringFormat='Abrir comanda {0} do balcão'}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridTemplateColumn Header="Abrir" Width="75" CanUserSort="False"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="Abrir" Height="28" MinHeight="28" Padding="8,2" Command="{Binding DataContext.AbrirPedidoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" AutomationProperties.Name="{Binding Numero, StringFormat='Abrir comanda {0} do balcão'}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
     </DataGrid.Columns>
    </DataGrid>
-   <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" IsHitTestVisible="False" Visibility="{Binding Vazio, Converter={StaticResource Visivel}}"><TextBlock Text="Nenhum pedido nesta lista" TextAlignment="Center" FontSize="20" FontWeight="SemiBold"/><TextBlock Text="Use Novo pedido ou confira a pesquisa." TextAlignment="Center" Foreground="{DynamicResource TextMuted}" Margin="0,8,0,0"/></StackPanel>
+   <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" IsHitTestVisible="False" Visibility="{Binding Vazio, Converter={StaticResource Visivel}}"><TextBlock Text="Nenhum pedido nesta lista" TextAlignment="Center" FontSize="20" FontWeight="SemiBold"/></StackPanel>
   </Grid>
   <TextBlock Grid.Row="3" Text="{Binding Contagem}" Margin="0,10,0,0" Foreground="{DynamicResource TextMuted}" AutomationProperties.LiveSetting="Polite"/>
  </Grid>
