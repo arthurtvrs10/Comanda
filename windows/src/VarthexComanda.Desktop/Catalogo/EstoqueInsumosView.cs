@@ -53,8 +53,10 @@ internal sealed class EstoqueInsumosView : UserControl
         raiz.Children.Add(abas);
         var principal = new DockPanel { Margin = RecuoLateral };
         var cabecalho = new StackPanel { Margin = new Thickness(0, 8, 0, 8) };
-        var barra = new WrapPanel();
-        var acoes = new StackPanel { Orientation = Orientation.Horizontal, Height = 36, Margin = new Thickness(0, 0, 0, 4) };
+        var barra = new Grid();
+        barra.ColumnDefinitions.Add(new ColumnDefinition());
+        barra.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var acoes = new WrapPanel();
         _novo.SetResourceReference(StyleProperty, "BotaoAdicionarProdutos");
         AutomationProperties.SetName(_novo, "Adicionar novo produto");
         var rotulo = new StackPanel { Orientation = Orientation.Horizontal };
@@ -67,13 +69,12 @@ internal sealed class EstoqueInsumosView : UserControl
         _novo.Content = rotulo;
         _novo.Click += (_, _) => AbrirCompra(null);
         _entrada.MinHeight = 36;
-        _entrada.Margin = new Thickness(8, 0, 0, 0);
+        _entrada.Height = 36;
+        _entrada.Margin = new Thickness(0, 0, 0, 4);
         _entrada.Click += (_, _) =>
         {
             if (_tabela.SelectedItem is LinhaEstoque linha) AbrirCompra(linha.Insumo);
         };
-        acoes.Children.Add(_novo);
-        acoes.Children.Add(_entrada);
         var busca = new Grid { Width = 200, Height = 36, Margin = new Thickness(0, 0, 12, 4) };
         AutomationProperties.SetName(_busca, "Buscar insumo");
         _busca.ToolTip = "Buscar insumo";
@@ -91,8 +92,14 @@ internal sealed class EstoqueInsumosView : UserControl
         };
         lupa.SetResourceReference(IconePath.StrokeProperty, "RibbonSubtitle");
         busca.Children.Add(lupa);
-        barra.Children.Add(busca);
+        acoes.Children.Add(busca);
+        acoes.Children.Add(_entrada);
         barra.Children.Add(acoes);
+        _novo.Height = 36;
+        _novo.Margin = new Thickness(8, 0, 0, 4);
+        _novo.VerticalAlignment = VerticalAlignment.Top;
+        Grid.SetColumn(_novo, 1);
+        barra.Children.Add(_novo);
         cabecalho.Children.Add(barra);
         cabecalho.Children.Add(_estado);
         DockPanel.SetDock(cabecalho, Dock.Top);
