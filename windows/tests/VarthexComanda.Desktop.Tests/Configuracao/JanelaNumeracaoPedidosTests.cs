@@ -44,16 +44,22 @@ public sealed class JanelaNumeracaoPedidosTests
                     encoder.Save(stream);
                 }
             }
-            var inicio = Descendentes(raiz).OfType<TextBox>().Single(t=>System.Windows.Automation.AutomationProperties.GetName(t)=="Começa com");
+            var inicio = Descendentes(raiz).OfType<TextBox>().Single(t=>System.Windows.Automation.AutomationProperties.GetName(t)=="Número inicial");
+            Assert.True(inicio.IsEnabled);
+            var quantidade = Descendentes(raiz).OfType<TextBox>().Single(t => System.Windows.Automation.AutomationProperties.GetName(t) == "Quantidade de comandas");
+            Assert.Contains(Descendentes(raiz).OfType<TextBlock>(), t => t.Text == "20 comandas · 100 a 119");
             inicio.Text = "0";
             var salvar = Descendentes(raiz).OfType<Button>().Single(b => Equals(b.Content, "Salvar"));
             salvar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.Contains(Descendentes(raiz).OfType<TextBlock>(), t => t.Text.Contains("Informe um número inicial"));
             Assert.Equal(100, service.Carregar().Inicio);
             inicio.Text = "200";
+            quantidade.Text = "30";
+            Assert.Contains(Descendentes(raiz).OfType<TextBlock>(), t => t.Text == "30 comandas · 200 a 229");
             salvar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.False(janela.TemAlteracoes);
             Assert.Equal(200, service.Carregar().Inicio);
+            Assert.Equal(30, service.Quantidade);
             Assert.Equal("114",repo.ObterValor(NumeracaoPedidosService.ChaveUltimo));
             TemaInterface.Aplicar(false);
         });
