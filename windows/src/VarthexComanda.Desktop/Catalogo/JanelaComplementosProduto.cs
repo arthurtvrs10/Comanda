@@ -64,7 +64,7 @@ public sealed class JanelaComplementosProduto : Window
         var colunas=new Grid();colunas.ColumnDefinitions.Add(new() { Width=new GridLength(210) });colunas.ColumnDefinitions.Add(new());raiz.Children.Add(colunas);
         var esquerda=new DockPanel { Margin=new Thickness(0,0,16,0) };colunas.Children.Add(esquerda);
         var comandos=new StackPanel();DockPanel.SetDock(comandos,Dock.Bottom);esquerda.Children.Add(comandos);
-        var novo=new Button { Content="Adicionar grupo",Margin=new Thickness(0,8,0,4) };comandos.Children.Add(novo);
+        var novo=new Button { Content="Adicionar grupo",Margin=new Thickness(0,8,0,4) };novo.SetResourceReference(StyleProperty, "BotaoAdicionarProdutos");comandos.Children.Add(novo);
         var remover=new Button { Content="Remover grupo" };comandos.Children.Add(remover);
         var lista=new ListBox { ItemsSource=grupos,DisplayMemberPath="Nome" };esquerda.Children.Add(lista);
         var direita=new DockPanel();Grid.SetColumn(direita,1);colunas.Children.Add(direita);
@@ -79,7 +79,7 @@ public sealed class JanelaComplementosProduto : Window
         if (catalogo is null)
             campos.Children.Add(new TextBlock { Text="Opções e preços adicionais (R$)", Margin=new Thickness(0,4,0,8) });
         var botoesOpcoes=new StackPanel { Orientation=Orientation.Horizontal,Margin=new Thickness(0,8,0,0) };DockPanel.SetDock(botoesOpcoes,Dock.Bottom);direita.Children.Add(botoesOpcoes);
-        var adicionarOpcao=new Button { Content="Adicionar opção",Margin=new Thickness(0,0,8,0) };botoesOpcoes.Children.Add(adicionarOpcao);
+        var adicionarOpcao=new Button { Content="Adicionar opção",Margin=new Thickness(0,0,8,0) };adicionarOpcao.SetResourceReference(StyleProperty, "BotaoAdicionarProdutos");botoesOpcoes.Children.Add(adicionarOpcao);
         var removerOpcao=new Button { Content="Remover opção" };botoesOpcoes.Children.Add(removerOpcao);
         var tabela=new DataGrid { AutoGenerateColumns=false,CanUserAddRows=false,CanUserDeleteRows=false,SelectionMode=DataGridSelectionMode.Single,MinRowHeight=32 };
         tabela.Columns.Add(new DataGridTextColumn { Header="Nome do complemento",MinWidth=220,Binding=new Binding("Nome") { UpdateSourceTrigger=UpdateSourceTrigger.PropertyChanged },Width=new DataGridLength(1,DataGridLengthUnitType.Star) });

@@ -25,7 +25,8 @@ public partial class ProdutosView : UserControl
             foreach(var coluna in TabelaProdutos.Columns.Where(c=>Equals(c.Header,"Categoria")||Equals(c.Header,"Medida")).ToArray())TabelaProdutos.Columns.Remove(coluna);
             TabelaProdutos.Columns.Insert(2,new DataGridTextColumn { Header="Estoque disponível",Binding=new Binding("EstoqueDescricao"),SortMemberPath="QuantidadeEstoque",Width=150,ElementStyle=(Style)FindResource("NumeroTabela") });
             CampoVendaQuilo.Visibility=Visibility.Collapsed;CampoVendaLitro.Visibility=Visibility.Collapsed;RotuloMedidaProduto.Text="Medida do complemento";
-            BotaoNovoProduto.ToolTip="Adicionar complemento";
+            BotaoNovoProduto.ToolTip="Adicionar complemento (F2)";
+            RotuloNovoProduto.Text="Novo complemento";
             System.Windows.Automation.AutomationProperties.SetName(BotaoNovoProduto,"Novo complemento");
             System.Windows.Automation.AutomationProperties.SetName(CampoBuscaProduto,"Buscar complemento");
             CampoBuscaProduto.ToolTip="Pesquisar complemento (Ctrl+F)";
