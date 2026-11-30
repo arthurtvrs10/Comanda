@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custo por porção · Comanda</title>
+<style>
+:root{--paper:#f3f5f3;--ink:#172a22;--muted:#4d6157;--line:#d9e2dc;--green:#155940;--soft:#e5f2ea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#173d31;color:#fff}header div,main{width:min(1120px,100% - 32px);margin:auto}header div{display:flex;align-items:center;justify-content:space-between;min-height:59px;gap:12px}
+main{padding:24px 0 40px}a{color:var(--green);font-weight:650}header a{color:white;font-size:20px;text-decoration:none}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.035em;margin:12px 0 5px}h2{font-size:18px;margin:0 0 2px}p{margin:0}.muted,small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,320px);gap:18px;align-items:start;margin-top:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}.hero{background:var(--soft);border-color:#bdd5c6}
+.hero output{display:block;font-size:36px;font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--green)}
+.intro,.section-head,.row-actions{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap}.intro label{width:min(100%,190px)}
+label{display:block;font-size:13px;font-weight:650}input,select,button{font:inherit;min-height:42px;border:1px solid #879b8f;border-radius:6px;background:white;color:var(--ink);padding:7px 9px}input,select{width:100%;margin-top:3px;min-width:0}button{cursor:pointer;font-weight:650}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #326d54;outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.ingredient{display:grid;grid-template-columns:1.45fr repeat(4,minmax(0,1fr));gap:8px;align-items:end;margin:0;padding:12px 0;border:0;border-bottom:1px solid var(--line);min-width:0}
+.ingredient legend{padding:0;font-weight:650;font-size:14px}.ingredient output{font-weight:650;align-self:center}.row-actions{margin-top:12px}.remove{min-height:36px}
+dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;gap:7px 12px}dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:650;min-height:42px;align-content:center}
+.error{color:#992d27;margin-top:8px}.error:empty{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.ingredient{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){h1{font-size:25px}.ingredient,.fields{grid-template-columns:1fr 1fr}.panel{padding:13px}}
+</style>
+<header><div><a href="index.html#custos">Comanda</a><span>Protótipo · dados de exemplo</span></div></header>
+<main>
+<a href="index.html#custos">← Voltar para Custos</a>
+<div class="intro"><div><h1>Ficha técnica e preço</h1><p class="muted">Calcule o custo por porção e simule o preço no salão ou no delivery.</p></div>
+<label for="recipe">Item do cardápio<select id="recipe"><option value="prato">Frango com arroz e legumes</option><option value="suco">Suco natural de laranja</option></select></label></div>
+<div class="layout">
+<div>
+<section class="panel" aria-labelledby="ingredientes">
+  <div class="section-head"><div><h2 id="ingredientes">Ingredientes</h2><p class="muted">Use a quantidade aproveitada e o preço por kg, litro ou unidade.</p></div></div>
+  <div id="items"></div>
+  <div class="row-actions"><button type="button" id="add">+ Adicionar ingrediente</button><label for="portions">Porções prontas<input id="portions" type="number" min="1" max="10000" step="1" value="1"></label></div>
+  <p id="ingredient-error" class="error" role="status"></p>
+</section>
+<section class="panel">
+  <h2>Simulação de preço</h2><p class="muted">Taxas, tributos estimados e margem são percentuais do preço de venda.</p>
+  <div class="fields">
+   <label for="channel">Canal<select id="channel"><option value="salao">Salão</option><option value="delivery">Delivery</option></select></label>
+   <label for="current">Preço atual (R$)<input id="current" type="number" min="0.01" step="0.01"></label>
+   <label for="margin">Margem desejada (%)<input id="margin" type="number" min="0" max="100" step="0.01" value="30"></label>
+   <label for="tax">Tributos estimados (%)<input id="tax" type="number" min="0" max="100" step="0.01" value="12"></label>
+   <label for="fees">Taxas do canal (%)<input id="fees" type="number" min="0" max="100" step="0.01"></label>
+   <label for="pack">Embalagem ou taxa fixa (R$/porção)<input id="pack" type="number" min="0" step="0.01"></label>
+  </div>
+  <details><summary>Mão de obra e despesas fixas</summary><p class="muted">Rateio opcional em reais por porção. Evite lançar aqui custos já incluídos nos ingredientes.</p>
+   <div class="fields">
+    <label for="labor">Mão de obra (R$/porção)<input id="labor" type="number" min="0" step="0.01"></label>
+    <label for="fixed">Despesas fixas (R$/porção)<input id="fixed" type="number" min="0" step="0.01"></label>
+   </div>
+  </details>
+  <p id="price-error" class="error" role="status"></p>
+</section>
+</div>
+<aside>
+<section class="panel">
+<h2>Custo da porção</h2>
+<dl><dt>Ingredientes da receita</dt><dd id="batch">—</dd><dt>Ingredientes por porção</dt><dd id="ingredient-cost">—</dd><dt>Embalagem ou taxa fixa</dt><dd id="packing-cost">—</dd><dt>Mão de obra e despesas rateadas</dt><dd id="allocated">—</dd><dt><strong>Custo base para precificar</strong></dt><dd id="base">—</dd></dl>
+</section>
+<section class="panel hero">
+<h2>Preço sugerido por porção</h2><output id="suggested">—</output>
+<p class="muted">Custo base ÷ (1 − tributos − taxas − margem desejada).</p>
+<dl><dt>Resultado no preço atual</dt><dd id="result">—</dd><dt>Margem no preço atual</dt><dd id="actual-margin">—</dd></dl>
+</section>
+<p class="muted">Simulação gerencial. Confirme as taxas e o tratamento fiscal antes de decidir o preço.</p>
+</aside>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const percent=n=>n.toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:2});
+const samples={
+  prato:{labor:2,fixed:5,current:29.90,items:[
+    ['Filé de frango',300,'g',20,100],['Arroz branco',150,'g',4,100],['Vegetais',100,'g',8,100],
+    ['Molho especial',50,'g',10,100],['Temperos',1,'un',1.10,100]]},
+  suco:{labor:0,fixed:.50,current:8,items:[['Suco extraído',250,'ml',6.16,100]]}
+};
+let rowId=0;
+function add(values=['','','g','',100]){
+  const id=++rowId, row=document.createElement('fieldset');
+  row.className='ingredient';
+  row.innerHTML='<legend>Ingrediente '+id+'</legend><label>Nome<input data-field="name"></label>'+
+    '<label>Qtd. útil<input data-field="quantity" type="number" min="0.001" step="any"></label>'+
+    '<label>Unidade útil<select data-field="unit"><option>g</option><option>kg</option><option>ml</option><option>L</option><option>un</option></select></label>'+
+    '<label>Preço de compra (R$)<input data-field="price" type="number" min="0" step="any"><small data-price-unit></small></label>'+
+    '<label>Rendimento (%)<input data-field="yield" type="number" min="0.01" max="100" step="any"></label>'+
+    '<output aria-label="Custo do ingrediente">—</output><button type="button" class="remove" aria-label="Remover ingrediente '+id+'">Remover</button>';
+  row.querySelectorAll('[data-field]').forEach((field,i)=>field.value=values[i]);
+  row.querySelector('button').onclick=()=>{row.remove();calculate();$('add').focus();};
+  $('items').append(row);
+  return row;
+}
+function channel(){
+  const delivery=$('channel').value==='delivery';
+  $('pack').value=delivery?2:0;
+  $('fees').value=delivery?18:0;
+}
+function load(){
+  const recipe=samples[$('recipe').value];
+  $('items').replaceChildren();rowId=0;
+  recipe.items.forEach(item=>add(item));
+  $('portions').value=1;
+  for(const key of ['labor','fixed','current'])$(key).value=recipe[key];
+  channel();calculate();
+}
+const num=field=>field.value.trim()===''||!field.validity.valid?NaN:Number(field.value);
+function costOf(quantity, unit, price, yieldPct){
+  return quantity/(unit==='g'||unit==='ml'?1000:1)*price/(yieldPct/100);
+}
+function targetPrice(base, remaining){
+  return remaining>0&&Number.isFinite(base)?Math.ceil((base/remaining)*100-1e-9)/100:NaN;
+}
+function calculate(){
+  let batch=0;
+  const rows=[...document.querySelectorAll('.ingredient')];
+  let complete=rows.length>0;
+  for(const row of rows){
+    const fields=Object.fromEntries([...row.querySelectorAll('[data-field]')].map(f=>[f.dataset.field,f]));
+    const unit=fields.unit.value, quantity=num(fields.quantity), price=num(fields.price), yieldPct=num(fields.yield);
+    row.querySelector('[data-price-unit]').textContent=unit==='g'||unit==='kg'?'Por kg':unit==='ml'||unit==='L'?'Por litro':'Por unidade';
+    const valid=fields.name.value.trim()&&quantity>0&&price>=0&&yieldPct>0&&yieldPct<=100;
+    const cost=valid?costOf(quantity,unit,price,yieldPct):0;
+    complete=complete&&Boolean(valid)&&Number.isFinite(cost);
+    batch+=cost;
+    row.querySelector('output').textContent=valid&&Number.isFinite(cost)?money(cost):'—';
+  }
+  const portions=num($('portions'));
+  complete=complete&&portions>0&&Number.isFinite(batch);
+  $('ingredient-error').textContent=complete?'':'Preencha os ingredientes, o rendimento e o número de porções.';
+  $('batch').textContent=complete?money(batch):'—';
+  const ingredientCost=complete?batch/portions:NaN;
+  $('ingredient-cost').textContent=complete?money(ingredientCost):'—';
+  const [pack,labor,fixed,tax,fees,margin,price]=['pack','labor','fixed','tax','fees','margin','current'].map(id=>num($(id)));
+  $('packing-cost').textContent=Number.isFinite(pack)?money(pack):'—';
+  $('allocated').textContent=Number.isFinite(labor+fixed)?money(labor+fixed):'—';
+  const base=ingredientCost+pack+labor+fixed;
+  $('base').textContent=Number.isFinite(base)?money(base):'—';
+  const rate=(tax+fees)/100, remaining=1-rate-margin/100;
+  const target=targetPrice(base,remaining);
+  $('suggested').textContent=Number.isFinite(target)?money(target):'—';
+  const result=price*(1-rate)-base;
+  $('result').textContent=Number.isFinite(result)?money(result):'—';
+  $('actual-margin').textContent=Number.isFinite(result)&&price>0?percent(result/price):'—';
+  $('price-error').textContent=remaining<=0?'Tributos, taxas e margem precisam somar menos de 100%.':
+    complete&&!Number.isFinite(pack+labor+fixed+rate+margin+price)?'Confira os valores da simulação.':'';
+}
+$('add').onclick=()=>{const row=add();calculate();row.querySelector('input').focus();};
+$('recipe').onchange=load;
+$('channel').onchange=()=>{channel();calculate();};
+document.addEventListener('input',event=>{if(event.target.matches('input,select'))calculate();});
+load();
+</script>
+</html>

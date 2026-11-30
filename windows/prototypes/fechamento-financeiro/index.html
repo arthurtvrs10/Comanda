@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fechamento financeiro e fiscal · Comanda</title>
+<style>
+:root{--paper:#f3f5f3;--white:#fff;--ink:#172a22;--muted:#4d6157;--line:#d9e2dc;--green:#155940;--green-light:#e5f2ea;--amber:#74420b;--amber-light:#fff1d9;--red:#9c3029}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+button,select{font:inherit}
+button,select{min-height:44px;padding:8px 14px;border:1px solid #879b8f;border-radius:7px;background:var(--white);color:var(--ink)}
+button{cursor:pointer;font-weight:650}
+button:hover:not(:disabled){background:var(--green-light)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:not(:disabled){background:#104633}
+.panel a{color:var(--green);font-weight:650;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid #326d54;outline-offset:3px}
+header{background:#173d31;color:white}
+.bar,main{width:min(1120px,100% - 40px);margin:auto}
+.bar{min-height:59px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.03em}
+.bar small{color:#dbebe2;text-align:right}
+main{padding:30px 0 50px}
+h1,h2,p{margin:0}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.035em}
+h2{font-size:19px;line-height:1.3}
+.top,.section-head,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top p,.muted,.section-head p{color:var(--muted)}
+.top p,.section-head p{margin-top:4px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin:23px 0 20px;padding-bottom:7px}
+nav button{border-color:transparent;background:transparent}
+nav button[aria-current]{background:var(--green-light);color:var(--green)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 20px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.metric{padding:16px 19px;border-inline-end:1px solid var(--line)}
+.metric:last-child{border:0}
+.metric strong{display:block;font-size:23px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.metric span,.metric small{display:block;color:var(--muted)}
+.metric small{margin-top:3px}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--white);overflow:hidden}
+.section-head{padding:16px 19px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 19px;border-top:1px solid var(--line)}
+.row p{color:var(--muted);overflow-wrap:anywhere}
+.row strong{display:block}
+.tag{display:inline-block;padding:3px 7px;border-radius:4px;background:var(--green-light);color:var(--green);font-size:13px;font-weight:650}
+.tag.wait{background:var(--amber-light);color:var(--amber)}
+.actions{margin-top:15px;justify-content:flex-end}
+#status{min-height:24px;margin-top:10px;color:var(--green);font-weight:600}
+.notice{padding:13px 19px;background:var(--amber-light);color:var(--amber)}
+dialog{max-height:calc(100% - 28px);width:min(490px,100% - 28px);padding:22px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+dialog::backdrop{background:#10261db3}
+dialog p,dialog .field{margin-top:12px}
+dialog select{width:100%}
+.error{color:var(--red)}
+@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-inline-end:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metric strong{font-size:21px}}
+@media(max-width:440px){.bar,main{width:calc(100% - 24px)}main{padding-top:20px}.row{grid-template-columns:1fr}.row button{justify-self:start}.metric{padding:12px}.section-head,.row{padding-inline:13px}h1{font-size:25px}}
+</style>
+<header><div class="bar"><span class="brand">Comanda</span><small>Protótipo · dados de exemplo</small></div></header>
+<main>
+  <div class="top"><div><h1>Fechamento financeiro e fiscal</h1><p>Restaurante Vila · Loja Centro</p></div><div><label for="periodo">Competência</label><select id="periodo"><option value="out">Outubro de 2026</option><option value="nov">Novembro de 2026</option></select></div></div>
+  <nav aria-label="Áreas do fechamento">
+    <button data-view="resumo" aria-current="page">Resumo</button><button data-view="conciliacao">Conciliação</button><button data-view="custos">Custos</button><button data-view="contador">Contador</button>
+  </nav>
+  <div id="content"></div>
+  <p id="status" role="status"></p>
+</main>
+<dialog aria-labelledby="dialog-title">
+  <form id="dialog-form">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+    <p id="dialog-error" class="error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancel">Voltar</button><button class="primary" type="submit" id="confirm"></button></div>
+  </form>
+</dialog>
+<script>
+const money = n => new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(n);
+const imports = {
+  cartao: {name:'Extrato de cartão', file:'cartao-outubro.csv', detail:'Repasse da adquirente de 31/10, R$ 480,00.'},
+  compras: {name:'XML de compras', file:'compras-outubro.xml', detail:'Compra de insumos. O custo entra no fechamento após revisão.'},
+  fiscal: {name:'XML de vendas', file:'vendas-outubro.xml', detail:'Documento de saída da venda #8406, R$ 240,00.'}
+};
+const steps = [
+  {id:'cartao', title:'Conferir repasse de cartão', section:'conciliacao', desc:'Venda #8405 · R$ 500,00 vendidos · R$ 480,00 esperados.', done:'R$ 480,00 recebidos. Taxa de R$ 20,00 conferida.'},
+  {id:'compras', title:'Revisar custo dos insumos', section:'custos', desc:'R$ 1.700,00 de CMV aguardam o documento de compra.', done:'CMV fechado em R$ 9.400,00.'},
+  {id:'fiscal', title:'Vincular documento fiscal', section:'contador', desc:'Venda #8406 · R$ 240,00 · sem XML vinculado.', done:'XML vinculado à venda #8406.'}
+];
+const periods = {out:{imported:new Set(),done:new Set(),approved:false},nov:{imported:new Set()}};
+let view=location.hash==='#custos'?'custos':'resumo', action;
+const $ = id => document.getElementById(id);
+const modal=document.querySelector('dialog');
+const current=()=>periods[$('periodo').value];
+const setStatus=message=>$('status').textContent=message;
+const pending=()=>steps.filter(step=>!current().done.has(step.id));
+const metric=(name,value,caption)=>'<div class="metric"><span>'+name+'</span><strong>'+value+'</strong><small>'+caption+'</small></div>';
+const button=(text,act,primary=false)=>'<button type="button" data-action="'+act+'"'+(primary?' class="primary"':'')+'>'+text+'</button>';
+const head=(heading,description,cta='')=>'<div class="section-head"><div><h2>'+heading+'</h2><p>'+description+'</p></div>'+cta+'</div>';
+function item(step) {
+  const state=current();
+  const done=state.done.has(step.id);
+  return '<div class="row"><div><strong>'+step.title+'</strong><p>'+(done?step.done:step.desc)+'</p></div>'+
+    (done?'<span class="tag">Conferido</span>':button(state.imported.has(step.id)?'Revisar':'Importar e revisar','step:'+step.id))+'</div>';
+}
+function render() {
+  const state=current();
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.view===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if ($('periodo').value==='nov') {
+    $('content').innerHTML='<section class="panel">'+head('Nenhum fechamento em novembro','Os demonstrativos desta prévia estão em outubro.',button('Ver outubro','out',true))+'</section>';
+    return;
+  }
+  const open=pending();
+  const received=30920+(state.done.has('cartao')?480:0);
+  const fullCost=state.done.has('compras');
+  const cards='<div class="metrics">'+metric('Vendas',money(32400),'Após descontos e devoluções')+
+    metric('Recebimentos conciliados',money(received),'Valores já liquidados')+
+    metric('CMV',money(fullCost?9400:7700),fullCost?'Insumos conferidos':'Parcial · documento pendente')+
+    metric('Contribuição',fullCost?money(19450):'—',fullCost?'Antes de despesas fixas e tributos':'Aguardando fechamento do CMV')+'</div>';
+  const importButton=button('Importar arquivo','import',true);
+  if(view==='resumo'){
+    $('content').innerHTML=cards+'<section class="panel">'+head('Pendências do mês',open.length?open.length+' a resolver antes da aprovação.':'Tudo conferido neste mês.',importButton)+
+      (open.length?open.map(item).join(''):'<div class="row"><div><strong>'+ (state.approved?'Competência aprovada':'Pronta para aprovação')+'</strong><p>Revise o resumo e exporte a conferência.</p></div>'+button('Abrir Contador','contador')+'</div>')+'</section>';
+  } else if(view==='conciliacao'){
+    $('content').innerHTML='<section class="panel">'+head('Conciliação de recebimentos','Compare as vendas com o que foi depositado.',importButton)+
+      item(steps[0])+'<div class="row"><div><strong>Recebimentos já conciliados</strong><p>'+money(received)+'</p></div><span class="tag">Conferido</span></div>'+
+      '<div class="row"><div><strong>Parcelas a vencer</strong><p>R$ 1.000,00 previstos para novembro.</p></div><span class="tag wait">A vencer</span></div></section>';
+  } else if(view==='custos'){
+    $('content').innerHTML='<section class="panel">'+head('Custo da mercadoria vendida','Compras, estoque e custo dos pratos.',importButton)+item(steps[1])+
+      '<div class="row"><div><strong>Estoque inicial + entradas líquidas − estoque final</strong><p>'+(fullCost?'R$ 6.000,00 + R$ 12.100,00 − R$ 8.700,00 = R$ 9.400,00':'R$ 7.700,00 contabilizados até agora.')+'</p></div></div>'+
+      '<div class="row"><div><strong>Fichas técnicas do cardápio</strong><p>85% da receita de itens tem ficha e ingredientes custeados.</p></div><a href="ficha-tecnica.html">Calcular custo por porção →</a></div></section>';
+  } else {
+    $('content').innerHTML='<section class="panel">'+head('Conferência para o contador','Outubro de 2026 · Loja Centro')+item(steps[2])+
+      '<div class="row"><div><strong>Tributo apurado</strong><p>Aguardando a guia revisada pelo contador.</p></div><span class="tag wait">Sem valor confirmado</span></div>'+
+      '<div class="notice">'+(state.approved?'Competência aprovada para exportação gerencial.':open.length?'Resolva as '+open.length+' pendências para aprovar. Você já pode exportar a prévia.':'Tudo conferido. O contador pode aprovar a competência.')+'</div></section>'+
+      '<div class="actions">'+button(state.approved?'Exportar fechamento':'Exportar prévia','export')+
+      '<button class="primary" type="button" data-action="approve" '+(open.length||state.approved?'disabled':'')+'>Aprovar competência</button></div>';
+  }
+}
+function show(kind,id) {
+  const importing=kind==='import';
+  const approving=kind==='approve';
+  action={kind,id};
+  $('dialog-title').textContent=importing?'Importar arquivo de exemplo':approving?'Aprovar outubro de 2026':steps.find(s=>s.id===id).title;
+  $('dialog-body').innerHTML=importing?
+    '<p>Escolha uma fonte para simular a importação.</p><div class="field"><label for="source">Tipo de arquivo</label><select id="source">'+Object.entries(imports).map(([key,v])=>'<option value="'+key+'">'+v.name+'</option>').join('')+'</select></div><p id="file-detail" class="muted"></p>':
+    approving?'<p>Os registros serão marcados como conferidos. O tributo continua aguardando a guia do contador.</p>':
+    '<p>'+imports[id].detail+'</p><p class="muted">Fonte: '+imports[id].file+'</p>';
+  if(importing){
+    $('source').value=id||'cartao';
+    const describe=()=>{$('file-detail').textContent=imports[$('source').value].file+' · '+imports[$('source').value].detail;$('dialog-error').textContent='';};
+    $('source').onchange=describe;
+    describe();
+  }
+  $('dialog-error').textContent='';
+  $('confirm').textContent=importing?'Importar arquivo':approving?'Confirmar aprovação':'Confirmar conferência';
+  modal.showModal();
+}
+function exportFile() {
+  const state=current();
+  const rows=[['Competência','2026-10'],['Loja','Centro'],['Status',state.approved?'Aprovado (amostra)':'Prévia (amostra)'],
+    ['Vendas (R$)','32400,00'],['Recebido conciliado (R$)',state.done.has('cartao')?'31400,00':'30920,00'],
+    ['CMV (R$)',state.done.has('compras')?'9400,00':'7700,00 (parcial)'],['Tributo','Aguardando guia'],['Pendências',String(pending().length)]];
+  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='comanda-fechamento-outubro-exemplo.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  setStatus('CSV de exemplo gerado.');
+}
+$('dialog-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const state=current();
+  if(action.kind==='import'){
+    const key=$('source').value;
+    if(state.imported.has(key)){$('dialog-error').textContent='Este arquivo já foi importado. Os valores continuam iguais.';return;}
+    state.imported.add(key);modal.close();render();setStatus('Arquivo importado. Revise os valores para confirmar.');show('review',key);
+  } else {
+    if(action.kind==='approve')state.approved=true;
+    else state.done.add(action.id);
+    modal.close();render();
+    document.querySelector('nav [aria-current]').focus();
+    setStatus(action.kind==='approve'?'Competência aprovada.':'Conferência registrada.');
+  }
+});
+$('cancel').onclick=()=>modal.close();
+$('periodo').onchange=()=>{setStatus('');render();};
+document.addEventListener('click',event=>{
+  const control=event.target.closest('button');
+  if(!control)return;
+  if(control.dataset.view){view=control.dataset.view;setStatus('');render();return;}
+  const cmd=control.dataset.action;
+  if(!cmd)return;
+  if(cmd==='import')show('import');
+  else if(cmd==='approve')show('approve');
+  else if(cmd==='export')exportFile();
+  else if(cmd==='contador'||cmd==='out'){if(cmd==='out'){$('periodo').value='out';view='resumo';}else view='contador';setStatus('');render();document.querySelector('nav [aria-current]').focus();}
+  else if(cmd.startsWith('step:')){
+    const id=cmd.split(':')[1];show(current().imported.has(id)?'review':'import',id);
+  }
+});
+render();
+</script>
+</html>
