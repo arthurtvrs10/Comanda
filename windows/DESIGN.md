@@ -1,5 +1,9 @@
 # Comanda, por Varthex — tela principal
 
+## Campos numéricos no Comanda Windows
+
+Use `CampoNumerico` em novas entradas numéricas. Campos inteiros aceitam dígitos. Quantidades fracionárias, valores monetários e percentuais também aceitam uma vírgula decimal. A regra vale para digitação e colagem. Identifique cada campo por um rótulo acessível e mostre um exemplo quando estiver vazio, como `Ex.: 20` ou `Ex.: 24,90`. Mantenha as máscaras de documentos e datas e valide os limites da operação ao salvar.
+
 ## Notinhas térmicas — 22/10/2026
 
 Modelos reais em `Configuracao/CupomTermico.cs`: conta do cliente, pedido da cozinha, reimpressão identificada, fichas de consumação e teste de impressora. Impressão em preto e branco; cabeçalho compacto com nome do estabelecimento, número do CNPJ sem rótulo e endereço compacto, apenas quando preenchidos e habilitados. Não imprimir razão social, telefone ou campos vazios. Logo preto Comanda por Varthex e assinatura Sistema de gestão no rodapé.

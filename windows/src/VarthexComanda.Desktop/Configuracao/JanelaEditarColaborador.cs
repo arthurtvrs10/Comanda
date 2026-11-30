@@ -60,6 +60,7 @@ public sealed class JanelaEditarColaborador : Window
         JanelaConfiguracoesSistema.VincularEntrada(cpf,_=>{},v=>PrimeiraConfiguracao.Mascaras.Documento(v,"CPF"));
         var email = Campo("E-mail", atual.Email, 254);
         var comissao = Campo("Comissão por atendimento (%)", atual.ComissaoPercentual.ToString(CultureInfo.CurrentCulture), 8);
+        CampoNumerico.Aplicar(comissao, "Ex.: 2,5", permiteDecimal: true);
         destinoCampos = geral;
         Secao("Funções no estabelecimento");
         var funcoes = new WrapPanel(); geral.Children.Add(funcoes);

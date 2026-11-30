@@ -50,8 +50,7 @@ public sealed class JanelaChamadorSenhas : Window
         var esquerda=new StackPanel { Margin=new Thickness(0,0,24,0) };grade.Children.Add(esquerda);
         esquerda.Children.Add(new Label { Content="Senha de atendimento",Target=_senha,Padding=new Thickness(0) });esquerda.Children.Add(_senha);
         System.Windows.Automation.AutomationProperties.SetName(_senha,"Senha para chamar");
-        _senha.PreviewTextInput+=(_,e)=>e.Handled=!e.Text.All(char.IsAsciiDigit);
-        DataObject.AddPastingHandler(_senha,(_,e)=>{if(e.DataObject.GetData(DataFormats.UnicodeText) is not string texto||!texto.All(char.IsAsciiDigit))e.CancelCommand();});
+        CampoNumerico.Aplicar(_senha, "Ex.: 100");
         var teclado=new Grid();for(int i=0;i<3;i++)teclado.ColumnDefinitions.Add(new());for(int i=0;i<4;i++)teclado.RowDefinitions.Add(new(){Height=GridLength.Auto});
         var valores=new[]{"7","8","9","4","5","6","1","2","3","0","Apagar"};
         for(int i=0;i<valores.Length;i++)

@@ -50,7 +50,7 @@ public partial class CozinhaView : UserControl
         var janela=new Window {Title=titulo,Width=420,SizeToContent=SizeToContent.Height,Owner=Window.GetWindow(this),WindowStartupLocation=WindowStartupLocation.CenterOwner,ResizeMode=ResizeMode.NoResize};
         janela.SetResourceReference(BackgroundProperty,"Canvas");janela.SetResourceReference(ForegroundProperty,"Ink");
         var painel=new StackPanel {Margin=new Thickness(20)};var entradas=new List<TextBox>();
-        foreach(var campo in campos){painel.Children.Add(new TextBlock {Text=campo.Nome,Margin=new Thickness(0,8,0,6)});var entrada=new TextBox {Text=campo.Valor,MinHeight=34,MaxLength=campos.Length==1?24:120};entradas.Add(entrada);painel.Children.Add(entrada);}
+        foreach(var campo in campos){painel.Children.Add(new TextBlock {Text=campo.Nome,Margin=new Thickness(0,8,0,6)});var entrada=new TextBox {Text=campo.Valor,MinHeight=34,MaxLength=campos.Length==1?24:120};if(campo.Nome=="Mesa")CampoNumerico.Aplicar(entrada,"Ex.: 12");entradas.Add(entrada);painel.Children.Add(entrada);}
         var erro=new TextBlock {TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,0)};painel.Children.Add(erro);
         var botao=new Button {Content="Salvar",MinHeight=38,Margin=new Thickness(0,16,0,0),IsDefault=true};botao.Click+=(_,_)=>{try{salvar(entradas.Select(t=>t.Text).ToArray());janela.DialogResult=true;}catch(Exception ex){erro.Text=ex.Message;}};painel.Children.Add(botao);
         janela.Content=painel;janela.Loaded+=(_,_)=>entradas[0].Focus();janela.ShowDialog();

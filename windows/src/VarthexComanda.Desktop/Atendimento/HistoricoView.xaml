@@ -1,6 +1,6 @@
 <UserControl x:Class="VarthexComanda.Desktop.Atendimento.HistoricoView"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:numero="clr-namespace:VarthexComanda.Desktop"
  FontFamily="Segoe UI" FontSize="12" Language="pt-BR"
  Background="{DynamicResource AjudaCanvas}" Foreground="{DynamicResource AjudaInk}">
  <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
@@ -17,7 +17,7 @@
    </StackPanel>
    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,5">
     <Label Content="Comanda:" Target="{Binding ElementName=CampoBuscaNumero}" VerticalAlignment="Center" Padding="0,0,6,0"/>
-    <TextBox x:Name="CampoBuscaNumero" Width="95" MinHeight="36" FontSize="12" Padding="5,3" ToolTip="Buscar comanda (Ctrl+F)" AutomationProperties.Name="Buscar comanda" Text="{Binding TextoBuscaNumero, UpdateSourceTrigger=PropertyChanged}"/>
+    <TextBox numero:CampoNumerico.Exemplo="Ex.: 100" x:Name="CampoBuscaNumero" Width="95" MinHeight="36" FontSize="12" Padding="5,3" ToolTip="Buscar comanda (Ctrl+F)" AutomationProperties.Name="Buscar comanda" Text="{Binding TextoBuscaNumero, UpdateSourceTrigger=PropertyChanged}"/>
    </StackPanel>
   </WrapPanel>
   <StackPanel Grid.Row="1"><TextBlock Text="{Binding Mensagem}" Style="{StaticResource MensagemHistorico}" Foreground="{DynamicResource AjudaMuted}" TextWrapping="Wrap"/>

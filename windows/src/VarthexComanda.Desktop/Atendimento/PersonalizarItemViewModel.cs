@@ -50,6 +50,7 @@ public partial class PersonalizarItemViewModel : ObservableObject
     [ObservableProperty] private string quantidade="1";
     [ObservableProperty] private string observacao;
     [ObservableProperty] private string erro="";
+    public bool PermiteQuantidadeFracionada => Produto.Produto.UnidadeVenda == UnidadeVenda.Quilo;
     public string RotuloQuantidade=>"Quantidade ("+Produto.Produto.Medida+")";
     public bool PodeAdicionar=>ValidacaoAtual() is null;
     public string OrientacaoComplementos=>ValidacaoAtual()??"";
@@ -118,7 +119,7 @@ public partial class PersonalizarItemViewModel : ObservableObject
                 }
                 GruposComplementos.Add(grupo);
             }
-            OnPropertyChanged(nameof(Produto));OnPropertyChanged(nameof(RotuloQuantidade));OnPropertyChanged(nameof(SemComplementos));
+            OnPropertyChanged(nameof(Produto));OnPropertyChanged(nameof(RotuloQuantidade));OnPropertyChanged(nameof(PermiteQuantidadeFracionada));OnPropertyChanged(nameof(SemComplementos));
         }
         catch { _falhaConsulta="Não foi possível consultar os complementos e o estoque. Clique em Atualizar estoque."; }
         finally { _atualizando=false;NotificarEstado(); }

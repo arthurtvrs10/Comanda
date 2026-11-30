@@ -22,6 +22,7 @@ public sealed class JanelaQrMesas : Window
     private readonly TextBox _link=new(){IsReadOnly=true,TextWrapping=TextWrapping.Wrap,MinHeight=54,Margin=new Thickness(0,16,0,0)};
     public JanelaQrMesas(ServidorLocal servidor,string endereco)
     {
+        CampoNumerico.Aplicar(_quantidade, "Ex.: 20");
         _servidor=servidor;_endereco=endereco;
         Title="QR Codes das mesas · Chamar garçom";Width=760;Height=760;MinWidth=650;MinHeight=600;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         SetResourceReference(BackgroundProperty,"Canvas");SetResourceReference(ForegroundProperty,"Ink");

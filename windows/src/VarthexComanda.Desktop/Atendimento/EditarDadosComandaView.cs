@@ -19,6 +19,7 @@ public sealed class EditarDadosComandaView : Window
         var entrada = new TextBox { MaxLength = campo == "cliente" ? 80 : 9, Text = campo switch
         { "mesa" => vm.ComandaAtual!.NumeroMesa?.ToString() ?? "", "pessoas" => vm.ComandaAtual!.QuantidadePessoas.ToString(), "cliente" => vm.ComandaAtual!.NomeCliente ?? "", _ => "" } };
         System.Windows.Automation.AutomationProperties.SetName(entrada, rotulo);
+        if (campo != "cliente") CampoNumerico.Aplicar(entrada, campo == "mover" ? "Ex.: 100" : "Ex.: 2");
         painel.Children.Add(entrada);
         var erro = new TextBlock { Foreground = TemaInterface.Pincel("#B22222"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,8,0,8) };
         painel.Children.Add(erro);
