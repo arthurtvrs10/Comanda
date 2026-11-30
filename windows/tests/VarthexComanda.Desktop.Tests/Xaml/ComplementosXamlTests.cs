@@ -30,7 +30,7 @@ public sealed class ComplementosXamlTests
                 TemaInterface.Aplicar(escuro,false);
                 var view=new ProdutosView(catalogo);Organizar(view,1100,650);
                 Assert.Null(view.FindName("BotaoVincularComplementos"));
-                Assert.Equal(Visibility.Collapsed,((FrameworkElement)view.FindName("GrupoComplementosProduto")).Visibility);
+                Assert.Equal(Visibility.Collapsed,((FrameworkElement)view.FindName("AbaComplementosProduto")).Visibility);
                 Assert.Equal("Complementos (1)",catalogo.TituloLista);
                 Assert.Equal(Visibility.Collapsed,((FrameworkElement)view.FindName("GrupoCategoriaEMedida")).Visibility);
                 Assert.Equal(Visibility.Visible,((FrameworkElement)view.FindName("GrupoEstoqueComplemento")).Visibility);
@@ -44,13 +44,13 @@ public sealed class ComplementosXamlTests
                 formulario.Width=790;formulario.Height=650;formulario.Margin=new Thickness(0);formulario.HorizontalAlignment=HorizontalAlignment.Left;formulario.VerticalAlignment=VerticalAlignment.Top;
                 var host=new Grid { Width=790,Height=650 };host.Children.Add(formulario);Organizar(host,790,650);
                 Assert.DoesNotContain(Descendentes<Button>(formulario),b=>b.IsVisible&&Equals(b.Content,"Configurar complementos…"));
+                Assert.Contains(Descendentes<TextBlock>(formulario), t => t.Text == "Estoque e limites" && t.Visibility == Visibility.Visible);
                 Capturar(host,$"cadastro-complemento-{escuro}");
                 var vinculos=new JanelaComplementosProduto([],catalogo.ComplementosParaVinculo());var raiz=(FrameworkElement)vinculos.Content;Organizar(raiz,900,590);
-                Descendentes<Button>(raiz).Single(b=>Equals(b.Content,"Adicionar grupo")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));raiz.UpdateLayout();
-                Descendentes<ComboBox>(raiz).Single().SelectedItem=bacon;
-                Descendentes<Button>(raiz).Single(b=>Equals(b.Content,"Adicionar opção")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));raiz.UpdateLayout();
-                var tabela=Descendentes<DataGrid>(raiz).Single();Assert.True(tabela.IsReadOnly);
-                Assert.Equal(bacon.Id,((OpcaoComplementoEdicao)Assert.Single(tabela.Items.Cast<object>())).ComplementoId);
+                var escolha = Descendentes<CheckBox>(raiz).Single();
+                Assert.Contains("Bacon", System.Windows.Automation.AutomationProperties.GetName(escolha), StringComparison.OrdinalIgnoreCase);
+                escolha.IsChecked = true;
+                Assert.True(escolha.IsChecked);
                 Capturar(raiz,$"vinculos-complementos-{escuro}");vinculos.Close();
             }
             TemaInterface.Aplicar(false,false);
@@ -165,16 +165,17 @@ public sealed class ComplementosXamlTests
             var view=new ProdutosView(vm);var camada=(Grid)view.FindName("ModalProduto");var formulario=(Border)camada.Children[0];camada.Children.Remove(formulario);formulario.DataContext=vm;
             formulario.Width=790;formulario.Height=650;formulario.Margin=new Thickness(0);
             var host=new Grid { Width=790,Height=650 };host.Children.Add(formulario);Organizar(host,790,650);
-            var botao=Descendentes<Button>(formulario).Single(b=>Equals(b.Content,"Configurar complementos…"));
+            ((TabControl)view.FindName("AbasProduto")).SelectedItem = view.FindName("AbaComplementosProduto");
+            host.UpdateLayout();
+            var botao=(Button)view.FindName("BotaoConfigurarComplementos");
             Assert.Null(view.FindName("BotaoVincularComplementos"));
             System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(()=>
             {
                 var janela=System.Windows.Application.Current.Windows.OfType<JanelaComplementosProduto>().Single();
                 var raiz=(FrameworkElement)janela.Content;
-                Descendentes<Button>(raiz).Single(b=>Equals(b.Content,"Adicionar grupo")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));raiz.UpdateLayout();
-                Descendentes<ComboBox>(raiz).Single().SelectedIndex=0;
-                Descendentes<Button>(raiz).Single(b=>Equals(b.Content,"Adicionar opção")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Descendentes<Button>(raiz).Single(b=>Equals(b.Content,"Salvar vínculo")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                raiz.UpdateLayout();
+                Descendentes<CheckBox>(raiz).Single().IsChecked = true;
+                Descendentes<Button>(raiz).Single(b=>Equals(b.Content,"Aplicar ao produto")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             }));
             botao.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.Single(vm.GruposComplementosProduto);Assert.DoesNotContain(vm.Produtos,p=>p.Nome=="Hambúrguer");
